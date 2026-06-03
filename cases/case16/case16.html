@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 16 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case16.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../bonusfaelle.html" class="back-link">
+        ← Zurück zu Bonusfälle
+      </a>
+
+      <p class="case-number">BONUSAKTE 16</p>
+
+      <h1>Der Mann von Somerton Beach</h1>
+
+      <p class="case-intro">
+        Am Morgen des 1. Dezember 1948 wurde ein unbekannter Mann tot
+        am Somerton Beach in Australien gefunden. Er trug gepflegte Kleidung,
+        besaß keinerlei Ausweisdokumente und konnte bis heute nie eindeutig
+        identifiziert werden.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Der Tote hatte keine sichtbaren Verletzungen. Alle Etiketten seiner Kleidung
+        waren entfernt worden. In einer geheimen Tasche seiner Hose fand man später
+        einen kleinen Papierfetzen mit den Worten „Tamám Shud“ – Persisch für
+        „Es ist beendet“.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Der Papierfetzen stammte aus einem seltenen Buch namens Rubaiyat.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          In einem aufgefundenen Exemplar befand sich ein verschlüsselter Code,
+          der bis heute nicht eindeutig entschlüsselt wurde.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Mehrere Ermittler vermuteten Verbindungen zu Geheimdiensten während
+          des Kalten Krieges.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Theorien</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="spy">
+          Geheimagent<br>
+          <small>Kalter Krieg</small>
+        </button>
+
+        <button class="suspect" data-suspect="suicide">
+          Freitod<br>
+          <small>Persönliche Gründe</small>
+        </button>
+
+        <button class="suspect" data-suspect="poison">
+          Vergiftung<br>
+          <small>Unbekannter Täter</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Schlussfolgerung</h2>
+
+      <p>
+        Welche Theorie erscheint anhand der vorhandenen Hinweise am wahrscheinlichsten?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case16.js"></script>
+
+</body>
+</html>

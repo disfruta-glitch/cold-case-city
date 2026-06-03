@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Vermisste – Cold Case City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+    <header class="hq-header">
+
+        <a href="hauptquartier.html" class="back-link">
+            ← Zurück zum Hauptquartier
+        </a>
+
+        <h1>Vermisste</h1>
+
+        <p>
+            Diese Akten handeln von Menschen, die spurlos verschwanden.
+            Folge den letzten Spuren, prüfe Aussagen und finde heraus,
+            was wirklich passiert ist.
+        </p>
+
+    </header>
+
+    <section class="case-category">
+
+        <h2>Vermisstenakten</h2>
+
+        <div class="file-cabinet">
+
+            <!-- AKTE 07 -->
+
+            <a href="cases/case07/case07.html"
+               class="case-folder"
+               id="akte07">
+
+                <div class="folder-tab">
+                    AKTE 07
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Die verschwundene Wanderin</h3>
+
+                    <div class="folder-info">
+                        <span>⭐ Leicht</span>
+                        <span>🏆 150 XP</span>
+                    </div>
+
+                    <div class="folder-status available" id="status07">
+                        VERFÜGBAR
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- AKTE 08 -->
+
+            <a href="cases/case08/case08.html"
+               class="case-folder locked-folder"
+               id="akte08">
+
+                <div class="folder-tab">
+                    AKTE 08
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Das Mädchen vom Jahrmarkt</h3>
+
+                    <div class="folder-info">
+                        <span>⭐⭐ Mittel</span>
+                        <span>🏆 200 XP</span>
+                    </div>
+
+                    <div class="folder-status locked-status" id="status08">
+                        GESPERRT
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- AKTE 09 -->
+
+            <a href="cases/case09/case09.html"
+               class="case-folder locked-folder"
+               id="akte09">
+
+                <div class="folder-tab">
+                    AKTE 09
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Die letzte Nachricht</h3>
+
+                    <div class="folder-info">
+                        <span>⭐⭐⭐ Schwer</span>
+                        <span>🏆 300 XP</span>
+                    </div>
+
+                    <div class="folder-status locked-status" id="status09">
+                        GESPERRT
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const case07Solved = localStorage.getItem("case07Solved") === "true";
+const case08Solved = localStorage.getItem("case08Solved") === "true";
+const case09Solved = localStorage.getItem("case09Solved") === "true";
+
+if (case07Solved) {
+    const status07 = document.getElementById("status07");
+    status07.innerHTML = "✓ GELÖST";
+    status07.style.background = "#1f7a38";
+}
+
+if (case08Solved) {
+    const status08 = document.getElementById("status08");
+    status08.innerHTML = "✓ GELÖST";
+    status08.style.background = "#1f7a38";
+}
+
+if (case09Solved) {
+    const status09 = document.getElementById("status09");
+    status09.innerHTML = "✓ GELÖST";
+    status09.style.background = "#1f7a38";
+}
+
+/* AKTE 08 FREISCHALTEN */
+
+if (case07Solved) {
+    const akte08 = document.getElementById("akte08");
+    const status08 = document.getElementById("status08");
+
+    akte08.classList.remove("locked-folder");
+
+    if (!case08Solved) {
+        status08.innerHTML = "FREIGESCHALTET";
+        status08.classList.remove("locked-status");
+        status08.classList.add("available");
+    }
+}
+
+/* AKTE 09 FREISCHALTEN */
+
+if (case08Solved) {
+    const akte09 = document.getElementById("akte09");
+    const status09 = document.getElementById("status09");
+
+    akte09.classList.remove("locked-folder");
+
+    if (!case09Solved) {
+        status09.innerHTML = "FREIGESCHALTET";
+        status09.classList.remove("locked-status");
+        status09.classList.add("available");
+    }
+}
+
+</script>
+
+<script src="js/save.js"></script>
+
+</body>
+</html>

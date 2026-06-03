@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 04 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case04.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../international.html" class="back-link">
+        ← Zurück zu Internationale Fälle
+      </a>
+
+      <p class="case-number">Akte 04</p>
+
+      <h1>Die Frau im Hotelzimmer</h1>
+
+      <p class="case-intro">
+        Im Jahr 2008 wurde eine unbekannte Frau tot in einem Hotelzimmer
+        in Prag gefunden. Es gab keine Ausweispapiere, keine Fingerabdrücke
+        in den Datenbanken und niemand meldete sie jemals als vermisst.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Die Frau hatte drei Nächte im Hotel verbracht. Sie zahlte bar,
+        benutzte einen falschen Namen und wurde zuletzt mit einem Mann
+        in einem dunklen Mantel gesehen.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+
+        <h3>Hinweis 1</h3>
+
+        <p>
+          Auf dem Nachttisch lag ein Flugticket nach Wien,
+          das nie benutzt wurde.
+        </p>
+
+      </article>
+
+      <article class="case-card">
+
+        <h3>Hinweis 2</h3>
+
+        <p>
+          Die Überwachungskameras fielen exakt 17 Minuten aus.
+        </p>
+
+      </article>
+
+      <article class="case-card">
+
+        <h3>Hinweis 3</h3>
+
+        <p>
+          Im Papierkorb wurde eine handgeschriebene Notiz gefunden:
+          „Er weiß, dass ich hier bin.“
+        </p>
+
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="marek">
+          Marek Novak<br>
+          <small>Hotelmanager</small>
+        </button>
+
+        <button class="suspect" data-suspect="viktor">
+          Viktor Halek<br>
+          <small>Unbekannter Begleiter</small>
+        </button>
+
+        <button class="suspect" data-suspect="jana">
+          Jana Kralova<br>
+          <small>Zimmermädchen</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer war für den Tod der Frau verantwortlich?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case04.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 09 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case09.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../vermisste.html" class="back-link">
+        ← Zurück zu Vermisste
+      </a>
+
+      <p class="case-number">Akte 09</p>
+
+      <h1>Die letzte Nachricht</h1>
+
+      <p class="case-intro">
+        In Australien verschwand der Backpacker Liam Brooks nach einer Nacht
+        in einem abgelegenen Roadhouse. Seine letzte Nachricht an seine Schwester
+        lautete nur: „Ich glaube, jemand folgt mir.“
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Liam war allein mit einem Mietwagen unterwegs. Sein Fahrzeug wurde drei Tage
+        später verlassen am Rand einer Wüstenstraße gefunden. Der Tank war halb voll,
+        sein Handy lag ausgeschaltet unter dem Fahrersitz.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Auf einer Tankstellenkamera war Liam mit einer unbekannten Frau zu sehen,
+          die offenbar versuchte, ihn zu beruhigen.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Im Staub neben dem Wagen fand man zwei verschiedene Schuhabdrücke.
+          Einer davon passte nicht zu Liams Schuhen.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Ein Trucker berichtete von einem Mann in einem weißen Pickup,
+          der Liam bereits am Abend zuvor beobachtet hatte.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="nina">
+          Nina Wallace<br>
+          <small>Reisende aus dem Roadhouse</small>
+        </button>
+
+        <button class="suspect" data-suspect="harper">
+          Jack Harper<br>
+          <small>Truckfahrer</small>
+        </button>
+
+        <button class="suspect" data-suspect="owen">
+          Owen Price<br>
+          <small>Besitzer des weißen Pickups</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer war für Liams Verschwinden verantwortlich?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case09.js"></script>
+
+</body>
+</html>

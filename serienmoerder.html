@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Serienmörder – Cold Case City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+    <header class="hq-header">
+
+        <a href="hauptquartier.html" class="back-link">
+            ← Zurück zum Hauptquartier
+        </a>
+
+        <h1>Serienmörder</h1>
+
+        <p>
+            Diese Abteilung enthält besonders dunkle Akten. Analysiere Muster,
+            vergleiche Spuren und entlarve Täter, die lange unerkannt blieben.
+        </p>
+
+    </header>
+
+    <section class="case-category">
+
+        <h2>Serienmörder-Akten</h2>
+
+        <div class="file-cabinet">
+
+            <a href="cases/case10/case10.html" class="case-folder" id="akte10">
+                <div class="folder-tab">AKTE 10</div>
+                <div class="folder-content">
+                    <h3>Der Nachtjäger von Chicago</h3>
+                    <div class="folder-info">
+                        <span>⭐⭐ Mittel</span>
+                        <span>🏆 200 XP</span>
+                    </div>
+                    <div class="folder-status available" id="status10">VERFÜGBAR</div>
+                </div>
+            </a>
+
+            <a href="cases/case11/case11.html" class="case-folder locked-folder" id="akte11">
+                <div class="folder-tab">AKTE 11</div>
+                <div class="folder-content">
+                    <h3>Die rote Handschrift</h3>
+                    <div class="folder-info">
+                        <span>⭐⭐⭐ Schwer</span>
+                        <span>🏆 250 XP</span>
+                    </div>
+                    <div class="folder-status locked-status" id="status11">GESPERRT</div>
+                </div>
+            </a>
+
+            <a href="cases/case12/case12.html" class="case-folder locked-folder" id="akte12">
+                <div class="folder-tab">AKTE 12</div>
+                <div class="folder-content">
+                    <h3>Der Mann ohne Gesicht</h3>
+                    <div class="folder-info">
+                        <span>⭐⭐⭐⭐ Experte</span>
+                        <span>🏆 350 XP</span>
+                    </div>
+                    <div class="folder-status locked-status" id="status12">GESPERRT</div>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const case10Solved = localStorage.getItem("case10Solved") === "true";
+const case11Solved = localStorage.getItem("case11Solved") === "true";
+const case12Solved = localStorage.getItem("case12Solved") === "true";
+
+if (case10Solved) {
+    const status10 = document.getElementById("status10");
+    status10.innerHTML = "✓ GELÖST";
+    status10.style.background = "#1f7a38";
+}
+
+if (case11Solved) {
+    const status11 = document.getElementById("status11");
+    status11.innerHTML = "✓ GELÖST";
+    status11.style.background = "#1f7a38";
+}
+
+if (case12Solved) {
+    const status12 = document.getElementById("status12");
+    status12.innerHTML = "✓ GELÖST";
+    status12.style.background = "#1f7a38";
+}
+
+if (case10Solved) {
+    const akte11 = document.getElementById("akte11");
+    const status11 = document.getElementById("status11");
+
+    akte11.classList.remove("locked-folder");
+
+    if (!case11Solved) {
+        status11.innerHTML = "FREIGESCHALTET";
+        status11.classList.remove("locked-status");
+        status11.classList.add("available");
+    }
+}
+
+if (case11Solved) {
+    const akte12 = document.getElementById("akte12");
+    const status12 = document.getElementById("status12");
+
+    akte12.classList.remove("locked-folder");
+
+    if (!case12Solved) {
+        status12.innerHTML = "FREIGESCHALTET";
+        status12.classList.remove("locked-status");
+        status12.classList.add("available");
+    }
+}
+
+</script>
+
+<script src="js/save.js"></script>
+
+</body>
+</html>

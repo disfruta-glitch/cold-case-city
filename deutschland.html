@@ -1,0 +1,183 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Deutschland – Cold Case City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+    <header class="hq-header">
+
+        <a href="hauptquartier.html" class="back-link">
+            ← Zurück zum Hauptquartier
+        </a>
+
+        <h1>Deutschland</h1>
+
+        <p>
+            Hier befinden sich alle deutschen Fälle von Cold Case City.
+            Löse Fälle, sammle XP und arbeite dich durch die Akten.
+        </p>
+
+    </header>
+
+    <section class="case-category">
+
+        <h2>Verfügbare Akten</h2>
+
+        <div class="file-cabinet">
+
+            <!-- AKTE 01 -->
+
+            <a href="cases/case01/case01.html"
+               class="case-folder"
+               id="akte01">
+
+                <div class="folder-tab">
+                    AKTE 01
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Das Mädchen am alten Bahnhof</h3>
+
+                    <div class="folder-info">
+                        <span>⭐ Leicht</span>
+                        <span>🏆 100 XP</span>
+                    </div>
+
+                    <div class="folder-status available"
+                         id="status01">
+
+                        VERFÜGBAR
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- AKTE 02 -->
+
+            <a href="cases/case02/case02.html"
+               class="case-folder"
+               id="akte02">
+
+                <div class="folder-tab">
+                    AKTE 02
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Der Brief ohne Absender</h3>
+
+                    <div class="folder-info">
+                        <span>⭐⭐ Mittel</span>
+                        <span>🏆 150 XP</span>
+                    </div>
+
+                    <div class="folder-status available"
+                         id="status02">
+
+                        VERFÜGBAR
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- AKTE 03 -->
+
+            <a href="cases/case03/case03.html"
+               class="case-folder locked-folder"
+               id="akte03">
+
+                <div class="folder-tab">
+                    AKTE 03
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Die Akte im Kellerarchiv</h3>
+
+                    <div class="folder-info">
+                        <span>⭐⭐⭐ Schwer</span>
+                        <span>🏆 250 XP</span>
+                    </div>
+
+                    <div class="folder-status locked-status"
+                         id="status03">
+
+                        GESPERRT
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const case01Solved =
+    localStorage.getItem("case01Solved") === "true";
+
+const case02Solved =
+    localStorage.getItem("case02Solved") === "true";
+
+if(case01Solved){
+
+    const status01 =
+        document.getElementById("status01");
+
+    status01.innerHTML = "✓ GELÖST";
+    status01.style.background = "#1f7a38";
+}
+
+if(case02Solved){
+
+    const status02 =
+        document.getElementById("status02");
+
+    status02.innerHTML = "✓ GELÖST";
+    status02.style.background = "#1f7a38";
+}
+
+/* AKTE 03 FREISCHALTEN */
+
+if(case01Solved && case02Solved){
+
+    const akte03 =
+        document.getElementById("akte03");
+
+    const status03 =
+        document.getElementById("status03");
+
+    akte03.classList.remove("locked-folder");
+
+    status03.innerHTML = "FREIGESCHALTET";
+
+    status03.classList.remove("locked-status");
+
+    status03.classList.add("available");
+}
+
+</script>
+
+<script src="js/save.js"></script>
+
+</body>
+</html>
+```

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Tierische Fälle – Cold Case City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+    <header class="hq-header">
+
+        <a href="hauptquartier.html" class="back-link">
+            ← Zurück zum Hauptquartier
+        </a>
+
+        <h1>Tierische Fälle</h1>
+
+        <p>
+            Nicht jeder Fall dreht sich um Menschen. Manchmal führen die Spuren
+            zu verschwundenen Tieren, mysteriösen Sichtungen oder rätselhaften
+            Ereignissen in der Wildnis.
+        </p>
+
+    </header>
+
+    <section class="case-category">
+
+        <h2>Tierische Akten</h2>
+
+        <div class="file-cabinet">
+
+            <!-- AKTE 13 -->
+
+            <a href="cases/case13/case13.html"
+               class="case-folder"
+               id="akte13">
+
+                <div class="folder-tab">
+                    AKTE 13
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Die Spur im Wald</h3>
+
+                    <div class="folder-info">
+                        <span>⭐ Leicht</span>
+                        <span>🏆 150 XP</span>
+                    </div>
+
+                    <div class="folder-status available" id="status13">
+                        VERFÜGBAR
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- AKTE 14 -->
+
+            <a href="cases/case14/case14.html"
+               class="case-folder locked-folder"
+               id="akte14">
+
+                <div class="folder-tab">
+                    AKTE 14
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Der verschwundene Zirkuslöwe</h3>
+
+                    <div class="folder-info">
+                        <span>⭐⭐ Mittel</span>
+                        <span>🏆 200 XP</span>
+                    </div>
+
+                    <div class="folder-status locked-status" id="status14">
+                        GESPERRT
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- AKTE 15 -->
+
+            <a href="cases/case15/case15.html"
+               class="case-folder locked-folder"
+               id="akte15">
+
+                <div class="folder-tab">
+                    AKTE 15
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Das Tier aus dem Moor</h3>
+
+                    <div class="folder-info">
+                        <span>⭐⭐⭐ Schwer</span>
+                        <span>🏆 300 XP</span>
+                    </div>
+
+                    <div class="folder-status locked-status" id="status15">
+                        GESPERRT
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const case13Solved = localStorage.getItem("case13Solved") === "true";
+const case14Solved = localStorage.getItem("case14Solved") === "true";
+const case15Solved = localStorage.getItem("case15Solved") === "true";
+
+if (case13Solved) {
+    const status13 = document.getElementById("status13");
+    status13.innerHTML = "✓ GELÖST";
+    status13.style.background = "#1f7a38";
+}
+
+if (case14Solved) {
+    const status14 = document.getElementById("status14");
+    status14.innerHTML = "✓ GELÖST";
+    status14.style.background = "#1f7a38";
+}
+
+if (case15Solved) {
+    const status15 = document.getElementById("status15");
+    status15.innerHTML = "✓ GELÖST";
+    status15.style.background = "#1f7a38";
+}
+
+if (case13Solved) {
+
+    const akte14 = document.getElementById("akte14");
+    const status14 = document.getElementById("status14");
+
+    akte14.classList.remove("locked-folder");
+
+    if (!case14Solved) {
+        status14.innerHTML = "FREIGESCHALTET";
+        status14.classList.remove("locked-status");
+        status14.classList.add("available");
+    }
+}
+
+if (case14Solved) {
+
+    const akte15 = document.getElementById("akte15");
+    const status15 = document.getElementById("status15");
+
+    akte15.classList.remove("locked-folder");
+
+    if (!case15Solved) {
+        status15.innerHTML = "FREIGESCHALTET";
+        status15.classList.remove("locked-status");
+        status15.classList.add("available");
+    }
+}
+
+</script>
+
+<script src="js/save.js"></script>
+
+</body>
+</html>

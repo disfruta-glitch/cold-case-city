@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 13 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case13.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../tierische.html" class="back-link">
+        ← Zurück zu Tierische Fälle
+      </a>
+
+      <p class="case-number">Akte 13</p>
+
+      <h1>Die Spur im Wald</h1>
+
+      <p class="case-intro">
+        In einem abgelegenen Waldgebiet verschwanden innerhalb weniger Monate
+        mehrere Hunde spurlos. Die Besitzer meldeten ähnliche Beobachtungen:
+        seltsame Geräusche, frische Spuren und ein unbekannter Geländewagen.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Die Suchtrupps fanden zahlreiche Pfotenabdrücke, jedoch keine der vermissten
+        Tiere. Die Ermittler vermuteten zunächst einen Wolfsangriff, doch die Spuren
+        passten nicht zu den bekannten Rudeln der Region.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Mehrere Zeugen sahen nachts Lichtschein aus einer verlassenen Jagdhütte.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          In der Nähe der Hütte wurden Tierkäfige und Futterreste gefunden.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Ein Förster bemerkte regelmäßig denselben Pickup auf einem gesperrten Waldweg.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="markus">
+          Markus Hahn<br>
+          <small>Förster</small>
+        </button>
+
+        <button class="suspect" data-suspect="uwe">
+          Uwe Berger<br>
+          <small>Ehemaliger Tierhändler</small>
+        </button>
+
+        <button class="suspect" data-suspect="tim">
+          Tim Lorenz<br>
+          <small>Hundetrainer</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer steckte hinter dem Verschwinden der Tiere?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case13.js"></script>
+
+</body>
+</html>

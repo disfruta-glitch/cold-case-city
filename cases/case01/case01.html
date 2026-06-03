@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 01 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case01.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+      <a href="../../index.html" class="back-link">← Zurück nach Cold Case City</a>
+
+      <p class="case-number">Akte 01</p>
+      <h1>Das Mädchen am alten Bahnhof</h1>
+
+      <p class="case-intro">
+        Vor 18 Jahren verschwand die 17-jährige Clara Winter nach einer Nacht
+        am stillgelegten Bahnhof von Cold Case City. Die Polizei fand nur ihre
+        Tasche, ein zerrissenes Foto und eine Nachricht, die nie erklärt wurde.
+      </p>
+    </header>
+
+    <section class="case-box">
+      <h2>Fallakte</h2>
+      <p>
+        Clara wurde zuletzt am 12. Oktober um 22:41 Uhr gesehen. Laut Zeugen
+        wartete sie am alten Gleis 3 auf jemanden. Kurz danach fiel in der
+        gesamten Bahnhofshalle der Strom aus.
+      </p>
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          In Claras Tasche wurde ein Zugticket gefunden. Ziel: keine Angabe.
+          Das Ticket wurde nie entwertet.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Auf dem zerrissenen Foto war Clara mit einer zweiten Person zu sehen.
+          Nur eine Hand mit einem silbernen Ring blieb sichtbar.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Ein Zeuge hörte kurz vor dem Stromausfall einen Streit. Eine männliche
+          Stimme sagte: „Du hättest nicht zurückkommen dürfen.“
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="markus">
+          Markus Keller<br>
+          <small>Ex-Freund von Clara</small>
+        </button>
+
+        <button class="suspect" data-suspect="eva">
+          Eva Brandt<br>
+          <small>Beste Freundin</small>
+        </button>
+
+        <button class="suspect" data-suspect="richter">
+          Jonas Richter<br>
+          <small>Bahnhofsangestellter</small>
+        </button>
+
+      </div>
+    </section>
+
+    <section class="case-box">
+      <h2>Deine Entscheidung</h2>
+      <p>
+        Wer war deiner Meinung nach für Claras Verschwinden verantwortlich?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case01.js"></script>
+</body>
+</html>

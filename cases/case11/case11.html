@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 11 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case11.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../serienmoerder.html" class="back-link">
+        ← Zurück zu Serienmörder
+      </a>
+
+      <p class="case-number">Akte 11</p>
+
+      <h1>Die rote Handschrift</h1>
+
+      <p class="case-intro">
+        In mehreren Städten tauchten über Jahre hinweg rote Botschaften an Tatorten auf.
+        Die Ermittler glaubten lange an Nachahmer, doch die Schriftanalyse zeigte:
+        Es war immer dieselbe Person.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Die Opfer kannten sich nicht. Doch alle hatten kurz vor ihrem Tod einen anonymen Brief erhalten.
+        Auf jedem Umschlag befand sich ein roter Fingerabdruck.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Die rote Farbe enthielt ein seltenes Lösungsmittel, das in einer kleinen Druckerei verwendet wurde.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Ein ehemaliger Mitarbeiter der Druckerei wurde wegen aggressiven Verhaltens entlassen.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Die Briefe wurden immer aus derselben Postfiliale verschickt.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="arthur">
+          Arthur Blake<br>
+          <small>Ehemaliger Drucker</small>
+        </button>
+
+        <button class="suspect" data-suspect="simon">
+          Simon Clark<br>
+          <small>Postangestellter</small>
+        </button>
+
+        <button class="suspect" data-suspect="rachel">
+          Rachel Morgan<br>
+          <small>Journalistin</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer steckte hinter der roten Handschrift?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case11.js"></script>
+
+</body>
+</html>

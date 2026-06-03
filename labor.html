@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Rätsellabor | Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="hq-app">
+
+    <header class="hq-header">
+      <h1>Rätsellabor</h1>
+      <p>
+        Willkommen im Analysebereich von Cold Case City. Untersuche Beweise,
+        verhöre Verdächtige, verbinde Spuren, analysiere DNA und rekonstruiere den Tatablauf.
+      </p>
+    </header>
+
+    <section class="labor-status">
+      <div>
+        <span>Laborrang</span>
+        <strong id="laborRank">Praktikant</strong>
+      </div>
+
+      <div>
+        <span>Labor-XP</span>
+        <strong id="laborXP">0</strong>
+      </div>
+
+      <div>
+        <span>Gefundene Hinweise</span>
+        <strong id="foundClues">0</strong>
+      </div>
+
+      <div>
+        <span>Gelöste Laborfälle</span>
+        <strong id="solvedLabCases">0</strong>
+      </div>
+    </section>
+
+    <section class="labor-hero">
+      <span class="command-badge">Analysemodus</span>
+      <h2>Fallakte: Der Hintereingang</h2>
+      <p>
+        Ein Tatort, drei Verdächtige, widersprüchliche Aussagen und mehrere Spuren.
+        Löse alle Stationen und gib am Ende deinen Abschlussbericht ab.
+      </p>
+    </section>
+
+    <section class="labor-stations">
+      <button class="labor-station active" onclick="openStation('crimeScene', this)">
+        <span>Station 01</span>
+        <strong>Tatorttisch</strong>
+        <small>Beweise untersuchen</small>
+      </button>
+
+      <button class="labor-station" onclick="openStation('interrogation', this)">
+        <span>Station 02</span>
+        <strong>Verhörzimmer</strong>
+        <small>Wer lügt?</small>
+      </button>
+
+      <button class="labor-station" onclick="openStation('pinboard', this)">
+        <span>Station 03</span>
+        <strong>Pinnwand</strong>
+        <small>Spuren verbinden</small>
+      </button>
+
+      <button class="labor-station" onclick="openStation('computer', this)">
+        <span>Station 04</span>
+        <strong>Cold Case Computer</strong>
+        <small>Datenbank durchsuchen</small>
+      </button>
+
+      <button class="labor-station" onclick="openStation('dna', this)">
+        <span>Station 05</span>
+        <strong>DNA Labor</strong>
+        <small>Proben vergleichen</small>
+      </button>
+
+      <button class="labor-station" onclick="openStation('timeline', this)">
+        <span>Station 06</span>
+        <strong>Zeitstrahl</strong>
+        <small>Ablauf rekonstruieren</small>
+      </button>
+
+      <button class="labor-station final-station" onclick="openStation('finalReport', this)">
+        <span>Abschluss</span>
+        <strong>Auswertung</strong>
+        <small>Fall abschließen</small>
+      </button>
+    </section>
+
+    <section id="crimeScene" class="labor-module active-module">
+      <div class="module-header">
+        <span>Station 01</span>
+        <h2>Tatorttisch</h2>
+        <p>
+          Auf dem Tisch liegen mehrere Beweisstücke. Nicht alles ist wichtig.
+          Finde die drei entscheidenden Hinweise.
+        </p>
+      </div>
+
+      <div class="crime-table">
+        <button class="evidence-object" onclick="inspectEvidence('photo')">
+          <span>📷</span>
+          <strong>Tatortfoto</strong>
+        </button>
+
+        <button class="evidence-object" onclick="inspectEvidence('note')">
+          <span>📝</span>
+          <strong>Notizzettel</strong>
+        </button>
+
+        <button class="evidence-object" onclick="inspectEvidence('key')">
+          <span>🗝️</span>
+          <strong>Alter Schlüssel</strong>
+        </button>
+
+        <button class="evidence-object" onclick="inspectEvidence('watch')">
+          <span>⌚</span>
+          <strong>Stehende Uhr</strong>
+        </button>
+
+        <button class="evidence-object" onclick="inspectEvidence('shoe')">
+          <span>👞</span>
+          <strong>Schuhabdruck</strong>
+        </button>
+
+        <button class="evidence-object" onclick="inspectEvidence('glass')">
+          <span>🥃</span>
+          <strong>Glasfragment</strong>
+        </button>
+      </div>
+
+      <div class="clue-console">
+        <h3>Analysekonsole</h3>
+        <p id="clueText">Wähle ein Beweisstück auf dem Tatorttisch aus.</p>
+
+        <div class="clue-slots">
+          <div id="clueSlot1">Hinweis 1 offen</div>
+          <div id="clueSlot2">Hinweis 2 offen</div>
+          <div id="clueSlot3">Hinweis 3 offen</div>
+        </div>
+
+        <button class="command-btn" onclick="solveCrimeScene()">
+          Tatort auswerten
+        </button>
+      </div>
+    </section>
+
+    <section id="interrogation" class="labor-module">
+      <div class="module-header">
+        <span>Station 02</span>
+        <h2>Verhörzimmer</h2>
+        <p>
+          Drei Personen wurden befragt. Eine Aussage passt nicht zu den gefundenen Spuren.
+        </p>
+      </div>
+
+      <div class="suspect-grid">
+        <button class="suspect-card" onclick="chooseSuspect('anna')">
+          <span>Verdächtige A</span>
+          <strong>Anna K.</strong>
+          <p>„Ich war um 22:00 Uhr bereits zuhause. Ich habe nichts gehört.“</p>
+        </button>
+
+        <button class="suspect-card" onclick="chooseSuspect('marc')">
+          <span>Verdächtiger B</span>
+          <strong>Marc L.</strong>
+          <p>„Die Uhr im Flur blieb genau um 21:17 Uhr stehen.“</p>
+        </button>
+
+        <button class="suspect-card" onclick="chooseSuspect('sven')">
+          <span>Verdächtiger C</span>
+          <strong>Sven R.</strong>
+          <p>„Der Hintereingang war verschlossen. Niemand konnte dort rein.“</p>
+        </button>
+      </div>
+
+      <div class="clue-console">
+        <h3>Verhöranalyse</h3>
+        <p id="suspectResult">
+          Wähle die Person aus, deren Aussage nicht zu den Spuren passt.
+        </p>
+      </div>
+    </section>
+
+    <section id="pinboard" class="labor-module">
+      <div class="module-header">
+        <span>Station 03</span>
+        <h2>Digitale Pinnwand</h2>
+        <p>
+          Wähle immer zwei Karten nacheinander aus. Wenn die Verbindung stimmt,
+          wird sie in der Analyse gespeichert.
+        </p>
+      </div>
+
+      <div class="pinboard-wrap">
+        <div class="pinboard-case">
+          <button class="pin-card" onclick="selectPin('key', this)">
+            <span>Beweis</span>
+            <strong>Alter Schlüssel</strong>
+          </button>
+
+          <button class="pin-card" onclick="selectPin('backdoor', this)">
+            <span>Ort</span>
+            <strong>Hintereingang</strong>
+          </button>
+
+          <button class="pin-card" onclick="selectPin('watch', this)">
+            <span>Beweis</span>
+            <strong>Stehende Uhr</strong>
+          </button>
+
+          <button class="pin-card" onclick="selectPin('time2117', this)">
+            <span>Zeit</span>
+            <strong>21:17 Uhr</strong>
+          </button>
+
+          <button class="pin-card" onclick="selectPin('window', this)">
+            <span>Spur</span>
+            <strong>Offenes Fenster</strong>
+          </button>
+
+          <button class="pin-card" onclick="selectPin('escape', this)">
+            <span>Theorie</span>
+            <strong>Fluchtweg</strong>
+          </button>
+        </div>
+
+        <div class="pinboard-console">
+          <h3>Pinnwand-Analyse</h3>
+          <p id="pinboardText">
+            Wähle zwei Karten aus, um eine Verbindung zu prüfen.
+          </p>
+
+          <div class="connection-slots">
+            <div id="connectionSlot1">Verbindung 1 offen</div>
+            <div id="connectionSlot2">Verbindung 2 offen</div>
+            <div id="connectionSlot3">Verbindung 3 offen</div>
+          </div>
+
+          <button class="command-btn" onclick="resetPinboardSelection()">
+            Auswahl zurücksetzen
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="computer" class="labor-module">
+      <div class="module-header">
+        <span>Station 04</span>
+        <h2>Cold Case Computer</h2>
+        <p>
+          Gib Suchbegriffe ein und finde versteckte Hinweise in der Datenbank.
+        </p>
+      </div>
+
+      <div class="lab-terminal">
+        <div id="terminalOutput">
+          COLD CASE CITY DATABASE<br>
+          Zugriff gewährt.<br>
+          Suche nach: uhr, schlüssel, hintereingang
+        </div>
+
+        <input id="terminalInput" type="text" placeholder="Suchbegriff eingeben...">
+
+        <button class="command-btn" onclick="searchTerminal()">
+          Datenbank durchsuchen
+        </button>
+      </div>
+    </section>
+
+    <section id="dna" class="labor-module">
+      <div class="module-header">
+        <span>Station 05</span>
+        <h2>DNA Labor</h2>
+        <p>
+          Vergleiche die Spur vom Glasfragment mit den Proben der Verdächtigen.
+        </p>
+      </div>
+
+      <div class="dna-lab-grid">
+        <div class="dna-sample wanted-dna">
+          <span>Unbekannte Spur</span>
+          <strong>Probe X</strong>
+          <div class="dna-code">A7 - C4 - T9</div>
+        </div>
+
+        <button class="dna-sample" onclick="checkDNA('anna')">
+          <span>Probe A</span>
+          <strong>Anna K.</strong>
+          <div class="dna-code">B2 - C1 - T3</div>
+        </button>
+
+        <button class="dna-sample" onclick="checkDNA('marc')">
+          <span>Probe B</span>
+          <strong>Marc L.</strong>
+          <div class="dna-code">A7 - C4 - T9</div>
+        </button>
+
+        <button class="dna-sample" onclick="checkDNA('sven')">
+          <span>Probe C</span>
+          <strong>Sven R.</strong>
+          <div class="dna-code">D8 - K2 - L5</div>
+        </button>
+      </div>
+
+      <div class="clue-console">
+        <h3>DNA-Auswertung</h3>
+        <p id="dnaResult">
+          Wähle die Probe aus, die zur unbekannten Spur passt.
+        </p>
+      </div>
+    </section>
+
+    <section id="timeline" class="labor-module">
+      <div class="module-header">
+        <span>Station 06</span>
+        <h2>Zeitstrahl rekonstruieren</h2>
+        <p>
+          Bringe den Tatablauf in die richtige Reihenfolge. Klicke die Ereignisse nacheinander an.
+        </p>
+      </div>
+
+      <div class="timeline-grid">
+        <button class="timeline-card" onclick="selectTimeline('escape', this)">
+          <span>Ereignis</span>
+          <strong>Flucht durch das Fenster</strong>
+        </button>
+
+        <button class="timeline-card" onclick="selectTimeline('entry', this)">
+          <span>Ereignis</span>
+          <strong>Eintritt über Hintereingang</strong>
+        </button>
+
+        <button class="timeline-card" onclick="selectTimeline('watch', this)">
+          <span>Ereignis</span>
+          <strong>Uhr bleibt um 21:17 stehen</strong>
+        </button>
+
+        <button class="timeline-card" onclick="selectTimeline('glass', this)">
+          <span>Ereignis</span>
+          <strong>Glasfragment bleibt zurück</strong>
+        </button>
+      </div>
+
+      <div class="clue-console">
+        <h3>Zeitstrahl-Auswertung</h3>
+        <p id="timelineResult">
+          Wähle die Reihenfolge: Eingang → Uhr → Glas → Flucht.
+        </p>
+
+        <div class="timeline-slots">
+          <div id="timelineSlot1">1. offen</div>
+          <div id="timelineSlot2">2. offen</div>
+          <div id="timelineSlot3">3. offen</div>
+          <div id="timelineSlot4">4. offen</div>
+        </div>
+
+        <button class="command-btn" onclick="resetTimeline()">
+          Zeitstrahl zurücksetzen
+        </button>
+      </div>
+    </section>
+
+    <section id="finalReport" class="labor-module">
+      <div class="module-header">
+        <span>Abschluss</span>
+        <h2>Fallauswertung</h2>
+        <p>
+          Wenn alle Stationen gelöst wurden, kannst du den Laborfall abschließen.
+        </p>
+      </div>
+
+      <div class="final-report-box">
+        <h3>Abschlussbericht</h3>
+
+        <div class="final-checklist">
+          <div id="checkCrimeScene">Tatorttisch: offen</div>
+          <div id="checkInterrogation">Verhörzimmer: offen</div>
+          <div id="checkPinboard">Pinnwand: offen</div>
+          <div id="checkDNA">DNA Labor: offen</div>
+          <div id="checkTimeline">Zeitstrahl: offen</div>
+        </div>
+
+        <p id="finalReportText">
+          Prüfe deine Ermittlungsarbeit und schließe den Fall ab.
+        </p>
+
+        <button class="command-btn" onclick="evaluateFinalReport()">
+          Abschlussbericht prüfen
+        </button>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <a href="index.html">Zur Stadtkarte</a>
+      <a href="hauptquartier.html">Hauptquartier</a>
+      <a href="ermittlerzentrale.html">Ermittlerzentrale</a>
+      <a href="halloffame.html">Hall of Fame</a>
+    </section>
+
+  </main>
+
+  <script src="js/save.js"></script>
+  <script src="js/labor.js"></script>
+</body>
+</html>

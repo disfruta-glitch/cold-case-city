@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 14 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case14.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../tierische.html" class="back-link">
+        ← Zurück zu Tierische Fälle
+      </a>
+
+      <p class="case-number">Akte 14</p>
+
+      <h1>Der verschwundene Zirkuslöwe</h1>
+
+      <p class="case-intro">
+        Kurz vor der Premiere einer reisenden Zirkusshow verschwand der Löwe Nero
+        aus seinem gesicherten Käfig. Der Zirkusdirektor sprach von Sabotage,
+        doch mehrere Mitarbeiter hatten eigene Gründe, Nero verschwinden zu lassen.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Der Käfig war nicht aufgebrochen. Das Schloss wurde mit einem passenden Schlüssel
+        geöffnet. Am Boden fanden die Ermittler Beruhigungsmittel, Strohspuren
+        und frische Reifenspuren hinter dem Tierzelt.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Nur drei Personen hatten Zugang zum Ersatzschlüssel des Löwenkäfigs.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Ein Transporter verließ das Gelände 40 Minuten vor der offiziellen Öffnung.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Eine Tierpflegerin berichtete, dass Nero kurz vor dem Verschwinden
+          ungewöhnlich ruhig war.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="anton">
+          Anton Weiss<br>
+          <small>Zirkusdirektor</small>
+        </button>
+
+        <button class="suspect" data-suspect="mila">
+          Mila Sommer<br>
+          <small>Tierpflegerin</small>
+        </button>
+
+        <button class="suspect" data-suspect="bruno">
+          Bruno Falk<br>
+          <small>Tiertransporteur</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer ließ den Zirkuslöwen verschwinden?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case14.js"></script>
+
+</body>
+</html>

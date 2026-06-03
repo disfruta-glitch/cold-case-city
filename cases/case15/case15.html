@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 15 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case15.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../tierische.html" class="back-link">
+        ← Zurück zu Tierische Fälle
+      </a>
+
+      <p class="case-number">Akte 15</p>
+
+      <h1>Das Tier aus dem Moor</h1>
+
+      <p class="case-intro">
+        In einem alten Moorgebiet wurden über Wochen hinweg seltsame Spuren,
+        zerbrochene Zäune und panische Nutztiere gemeldet. Die Dorfbewohner
+        sprachen von einer Bestie, doch die Wahrheit lag näher, als alle dachten.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Mehrere Schafe verschwanden von umliegenden Höfen. Am Rand des Moors
+        fanden Ermittler große Pfotenabdrücke, zerrissene Stoffreste und eine
+        versteckte Wildkamera, die kurz vor Mitternacht entfernt wurde.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Die angeblichen Tierabdrücke wirkten unnatürlich gleichmäßig und wurden
+          offenbar mit einer Form in den Boden gedrückt.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Ein Landwirt wollte kurz vor den Vorfällen sein Grundstück verkaufen,
+          fand aber keinen Käufer.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Die entfernte Wildkamera wurde später in der Scheune eines Hofbesitzers gefunden.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="alfred">
+          Alfred Kuhn<br>
+          <small>Hofbesitzer</small>
+        </button>
+
+        <button class="suspect" data-suspect="lara">
+          Lara Stein<br>
+          <small>Wildbiologin</small>
+        </button>
+
+        <button class="suspect" data-suspect="oskar">
+          Oskar Neumann<br>
+          <small>Dorfbürgermeister</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer steckte hinter dem angeblichen Tier aus dem Moor?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case15.js"></script>
+
+</body>
+</html>

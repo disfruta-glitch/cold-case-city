@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Orakelhaus | Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="hq-app">
+
+    <header class="hq-header">
+      <h1>Orakelhaus</h1>
+      <p>
+        Betritt den geheimen Raum der Visionen. Das Orakel sieht Fragmente,
+        Täterprofile, Motive und zufällige Akten aus Cold Case City.
+      </p>
+    </header>
+
+    <section class="oracle-hero">
+      <span class="command-badge">Geheimes Archiv</span>
+      <h2>Das Orakel wartet</h2>
+      <p id="dailyOracleText">
+        Die heutige Botschaft wird geladen...
+      </p>
+    </section>
+
+    <section class="oracle-grid">
+
+      <div class="oracle-card">
+        <span>Fall-Orakel</span>
+        <h3>Neue Vision empfangen</h3>
+        <p id="caseVisionText">
+          Starte eine Vision und erhalte ein mysteriöses Fallfragment.
+        </p>
+        <button class="command-btn" onclick="drawCaseVision()">
+          Vision empfangen
+        </button>
+      </div>
+
+      <div class="oracle-card">
+        <span>Täterprofil</span>
+        <h3>Profil ziehen</h3>
+        <p id="profileVisionText">
+          Das Orakel erstellt ein dunkles Täterprofil.
+        </p>
+        <button class="command-btn" onclick="drawProfileVision()">
+          Täterprofil ziehen
+        </button>
+      </div>
+
+      <div class="oracle-card">
+        <span>Motiv-Orakel</span>
+        <h3>Motiv enthüllen</h3>
+        <p id="motiveVisionText">
+          Enthülle ein mögliches Motiv hinter der Tat.
+        </p>
+        <button class="command-btn" onclick="drawMotiveVision()">
+          Motiv enthüllen
+        </button>
+      </div>
+
+      <div class="oracle-card">
+        <span>Zufallsakte</span>
+        <h3>Eine Akte öffnet sich</h3>
+        <p id="randomCaseText">
+          Lass das Orakel eine zufällige Akte auswählen.
+        </p>
+        <button class="command-btn" onclick="drawRandomCase()">
+          Zufällige Akte wählen
+        </button>
+        <a href="#" id="randomCaseButton" class="command-btn oracle-link">
+          Akte öffnen
+        </a>
+      </div>
+
+    </section>
+
+    <section class="black-oracle">
+      <span>Schwarzes Orakel</span>
+      <h2>Gesperrte Visionen</h2>
+      <p id="blackOracleText">
+        Dieser Bereich öffnet sich erst für erfahrene Ermittler mit mindestens 10 gelösten Fällen.
+      </p>
+
+      <button class="command-btn" onclick="tryBlackOracle()">
+        Schwarzes Orakel berühren
+      </button>
+    </section>
+
+    <section class="oracle-log">
+      <h2>Orakel-Protokoll</h2>
+      <p id="oracleLogText">
+        Noch keine Vision empfangen.
+      </p>
+    </section>
+
+    <section class="quick-actions">
+      <a href="index.html">Zur Stadtkarte</a>
+      <a href="ermittlerzentrale.html">Ermittlerzentrale</a>
+      <a href="labor.html">Rätsellabor</a>
+      <a href="akademie.html">Akademie</a>
+    </section>
+
+  </main>
+
+  <script src="js/save.js"></script>
+  <script src="js/orakel.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Hall of Fame – Cold Case City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+    <header class="hq-header">
+
+        <a href="index.html" class="back-link">
+            ← Zurück zur Stadtkarte
+        </a>
+
+        <h1>Hall of Fame</h1>
+
+        <p>
+            Hier siehst du deinen Ermittler-Rang, deine Erfahrungspunkte,
+            gelöste Fälle und freigeschaltete Erfolge.
+        </p>
+
+    </header>
+
+    <section class="fame-panel">
+
+        <div class="fame-rank">
+            <span>Dein Rang</span>
+            <strong id="rankTitle">Anwärter</strong>
+        </div>
+
+        <div class="fame-stats">
+
+            <div>
+                <span>Level</span>
+                <strong id="fameLevel">1</strong>
+            </div>
+
+            <div>
+                <span>Gesamt-XP</span>
+                <strong id="fameXP">0</strong>
+            </div>
+
+            <div>
+                <span>Gelöste Fälle</span>
+                <strong id="fameSolved">0</strong>
+            </div>
+
+        </div>
+
+        <div class="progress-area">
+
+            <p id="nextRankText">
+                Sammle weitere XP, um den nächsten Rang zu erreichen.
+            </p>
+
+            <div class="progress-bar">
+                <div id="rankProgress" class="progress-fill"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="achievements-section">
+
+        <h2>Erfolge</h2>
+
+        <div class="achievements-grid">
+
+            <div class="achievement-card" id="achFirstCase">
+                <strong>Erste Spur</strong>
+                <span>Löse deinen ersten Fall.</span>
+            </div>
+
+            <div class="achievement-card" id="achThreeCases">
+                <strong>Aktenkenner</strong>
+                <span>Löse 3 Fälle.</span>
+            </div>
+
+            <div class="achievement-card" id="achSixCases">
+                <strong>Ermittlungsprofi</strong>
+                <span>Löse 6 Fälle.</span>
+            </div>
+
+            <div class="achievement-card" id="achNineCases">
+                <strong>Cold-Case-Jäger</strong>
+                <span>Löse 9 Fälle.</span>
+            </div>
+
+            <div class="achievement-card" id="ach1000XP">
+                <strong>Legende der Stadt</strong>
+                <span>Erreiche 1000 XP.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/save.js"></script>
+<script src="js/halloffame.js"></script>
+
+</body>
+</html>

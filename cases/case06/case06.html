@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 06 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case06.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../international.html" class="back-link">
+        ← Zurück zu Internationale Fälle
+      </a>
+
+      <p class="case-number">Akte 06</p>
+
+      <h1>Das Signal aus Reykjavik</h1>
+
+      <p class="case-intro">
+        In Island empfing eine kleine Forschungsstation ein verschlüsseltes Funksignal.
+        Wenige Stunden später verschwand der leitende Techniker spurlos.
+        Die letzte Aufnahme bestand nur aus Rauschen, Atemgeräuschen und drei Worten:
+        „Nicht dem Licht folgen.“
+      </p>
+
+    </header>
+
+    <section class="case-box">
+      <h2>Fallakte</h2>
+      <p>
+        Die Station lag abgelegen außerhalb von Reykjavik. Ein Sturm schnitt das Team
+        für mehrere Stunden von der Außenwelt ab. Als die Verbindung wiederhergestellt
+        wurde, war der Techniker verschwunden, sein Arbeitsplatz jedoch noch aktiv.
+      </p>
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Die Zugangskarte des Technikers wurde zuletzt am Nebengebäude registriert,
+          nicht am Hauptausgang.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Im Funkprotokoll wurde eine manuelle Änderung der Frequenz dokumentiert.
+          Nur drei Personen hatten Zugriff darauf.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Auf einer Wärmebildkamera war kurz vor Mitternacht eine zweite Person
+          beim Sendemast zu sehen.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="erik">
+          Erik Solberg<br>
+          <small>Stationsleiter</small>
+        </button>
+
+        <button class="suspect" data-suspect="lena">
+          Lena Hoffmann<br>
+          <small>Gastforscherin</small>
+        </button>
+
+        <button class="suspect" data-suspect="magnus">
+          Magnus Arnarson<br>
+          <small>Funktechniker</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer manipulierte das Signal und ließ den Techniker verschwinden?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case06.js"></script>
+
+</body>
+</html>

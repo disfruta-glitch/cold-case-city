@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 12 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case12.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../serienmoerder.html" class="back-link">
+        ← Zurück zu Serienmörder
+      </a>
+
+      <p class="case-number">Akte 12</p>
+
+      <h1>Der Mann ohne Gesicht</h1>
+
+      <p class="case-intro">
+        Über einen Zeitraum von 18 Jahren wurden in mehreren Ländern identische
+        Tatmuster festgestellt. Die Überwachungskameras zeigten stets denselben Mann –
+        doch sein Gesicht war niemals klar zu erkennen.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Die Ermittler gaben dem Täter den Namen „Der Mann ohne Gesicht“.
+        Er wechselte Identitäten, Wohnorte und Berufe. Erst eine internationale
+        Sonderkommission konnte die Hinweise miteinander verbinden.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          In allen Fällen wurden gefälschte Ausweise mit derselben Drucktechnik erstellt.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Ein ehemaliger Grenzbeamter tauchte in mehreren Ermittlungsakten auf.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Eine Zeugin erkannte eine markante Narbe an der linken Hand des Täters.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="david">
+          David Cross<br>
+          <small>Dokumentenfälscher</small>
+        </button>
+
+        <button class="suspect" data-suspect="martin">
+          Martin Keller<br>
+          <small>Ehemaliger Grenzbeamter</small>
+        </button>
+
+        <button class="suspect" data-suspect="henry">
+          Henry Walsh<br>
+          <small>Privatdetektiv</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer war der Mann ohne Gesicht?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case12.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>TRUE CRIME TV – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+  <header class="cinema-hero">
+    <a href="index.html" class="back-link">← Zurück zur Stadtkarte</a>
+    <div class="cinema-badge">Cold Case City präsentiert</div>
+    <h1>TRUE CRIME TV</h1>
+    <p>
+      Betritt das Doku-Kino von Cold Case City. Sieh dir echte True-Crime-Dokus an,
+      entdecke neue Fälle und folge den Spuren auf YouTube weiter.
+    </p>
+  </header>
+
+  <section class="cinema-section">
+    <h2>🎬 Neueste Videos</h2>
+    <div class="cinema-grid" id="latestVideos"></div>
+  </section>
+
+  <section class="cinema-section">
+    <h2>🇩🇪 Deutschland</h2>
+    <div class="cinema-grid" id="germanyVideos"></div>
+  </section>
+
+  <section class="cinema-section">
+    <h2>🌍 International</h2>
+    <div class="cinema-grid" id="internationalVideos"></div>
+  </section>
+
+  <section class="cinema-section">
+    <h2>🕯️ Vermisste</h2>
+    <div class="cinema-grid" id="missingVideos"></div>
+  </section>
+
+</main>
+
+<script>
+const videos = [
+  {
+    title: "Ihre Mutter log sie 20 Jahre krank – dann wurde sie ermordet | Gypsy Rose Blanchard",
+    link: "https://youtu.be/Qc7akQWWHBA",
+    thumb: "thumbnail-gypsy-rose.png",
+    duration: "15:08 min.",
+    category: "International",
+    release: "2026-06-07T18:00:00+02:00",
+    latest: true
+  },
+  {
+    title: "Das Horrorhaus von Höxter",
+    link: "https://youtu.be/HKFJVCp9y6o",
+    thumb: "thumbnail-hoexter.png",
+    duration: "13:01 min.",
+    category: "Deutschland",
+    latest: true
+  },
+  {
+    title: "Das verstörende Polaroid von Tara Calico",
+    link: "https://youtu.be/kkxnur-wTG0",
+    thumb: "thumbnail-tara.png",
+    duration: "17:53 min.",
+    category: "Vermisste",
+    latest: true
+  },
+  {
+    title: "Das Monster von Florenz",
+    link: "https://youtu.be/M0FiUemGTCs",
+    thumb: "thumbnail-monster.png",
+    duration: "22:13 min.",
+    category: "International",
+    latest: true
+  },
+  {
+    title: "Josef Fritzl – Das Monster von Amstetten",
+    link: "https://youtu.be/z9M0hXVqMKA",
+    thumb: "thumbnail-fritzl.png",
+    duration: "16:29 min.",
+    category: "International",
+    latest: true
+  },
+  {
+    title: "Mit 10 entführt… jahrelang gefangen im Keller – Natascha Kampusch",
+    link: "https://youtu.be/VRzyfdRymzE",
+    thumb: "thumbnail-kampusch.png",
+    duration: "10:37 min.",
+    category: "International",
+    latest: true
+  },
+  {
+    title: "85 Todesfälle auf der Intensivstation – Der Fall Niels Högel",
+    link: "https://youtu.be/qR3IF280oxk",
+    thumb: "thumbnail-nils.png",
+    duration: "12:03 min.",
+    category: "Deutschland"
+  },
+  {
+    title: "Der Fall Jakob von Metzler – Ein Verbrechen, das ganz Deutschland erschütterte",
+    link: "https://youtu.be/qNMM4bNyHbU",
+    thumb: "thumbnail-jakob.png",
+    duration: "09:40 min.",
+    category: "Deutschland"
+  },
+  {
+    title: "Rumänien baut einen Dracula-Park",
+    link: "https://youtu.be/zOQm0Bmn0r0",
+    thumb: "thumbnail-dracula.png",
+    duration: "12:47 min.",
+    category: "International"
+  },
+  {
+    title: "Vier Menschen sterben – Setagaya-Fall",
+    link: "https://youtu.be/pkyyHGDyR8o",
+    thumb: "thumbnail-setagaya.png",
+    duration: "12:50 min.",
+    category: "International"
+  },
+  {
+    title: "Der Kannibale aus dem Ruhrgebiet – Der Fall Joachim Kroll",
+    link: "https://youtu.be/e27hOXOMcHE",
+    thumb: "thumbnail-kroll.png",
+    duration: "15:20 min.",
+    category: "Deutschland"
+  },
+  {
+    title: "Das rätselhafteste Verbrechen Deutschlands | Hinterkaifeck",
+    link: "https://youtu.be/XjQWKM-n4Xc",
+    thumb: "thumbnail-hinterkaifeck.png",
+    duration: "01:05:13 Std.",
+    category: "Deutschland"
+  },
+  {
+    title: "Sie war verschwunden | Der Fall Frauke Liebs",
+    link: "https://youtu.be/wDOEfMszuqU",
+    thumb: "thumbnail-frauke.png",
+    duration: "07:50 min.",
+    category: "Vermisste"
+  },
+  {
+    title: "Der Schwarze Mann von Nürnberg",
+    link: "https://youtu.be/_H-yA_wH-5M",
+    thumb: "thumbnail-eichhorn.png",
+    duration: "16:28 min.",
+    category: "Deutschland"
+  },
+  {
+    title: "Der Fall Rostow – Andrei Tschikatilo",
+    link: "https://youtu.be/bZ86DPzjuYU",
+    thumb: "thumbnail-andrei.png",
+    duration: "31:06 min.",
+    category: "International"
+  },
+  {
+    title: "Charles Sobhraj – Der gefährlichste Verführer des Hippie-Trails",
+    link: "https://youtu.be/IESF5ym7BNs",
+    thumb: "thumbnail-charles.png",
+    duration: "14:28 min.",
+    category: "International"
+  },
+  {
+    title: "Fritz Honka – Der Serienmörder aus St. Pauli",
+    link: "https://youtu.be/hl0l10cnkr0",
+    thumb: "thumbnail-honka.jpg",
+    duration: "19:16 min.",
+    category: "Deutschland"
+  },
+  {
+    title: "Über 300 Morde gestanden – Der Fall Pedro López",
+    link: "https://youtu.be/PKWFGD_iEJ4",
+    thumb: "thumbnail-pedro.png",
+    duration: "15:50 min.",
+    category: "International"
+  },
+  {
+    title: "7 Schüsse im Gerichtssaal – Der Fall Marianne Bachmeier",
+    link: "https://youtu.be/i0N9a3d0E0o",
+    thumb: "thumbnail-bachmaier.png",
+    duration: "11:17 min.",
+    category: "Deutschland"
+  },
+  {
+    title: "Der Milliardärssohn – Michael Rockefeller",
+    link: "https://youtu.be/ymTr_44kXWk",
+    thumb: "thumbnail-rockefeller.png",
+    duration: "11:46 min.",
+    category: "Vermisste"
+  },
+  {
+    title: "Das Mädchen, das im Vatikan verschwand | Emanuela Orlandi",
+    link: "https://youtu.be/ahqZx29Itao",
+    thumb: "thumbnail-emanuela.png",
+    duration: "17:26 min.",
+    category: "Vermisste"
+  },
+  {
+    title: "Claudia Schwarz: Das verschwundene Mädchen",
+    link: "https://youtu.be/x_WQmFcXn3Y",
+    thumb: "thumbnail-schwarz.png",
+    duration: "06:06 min.",
+    category: "Vermisste"
+  },
+  {
+    title: "Promillotraz – Das True-Crime-Partyspiel aus Alcatraz",
+    link: "https://youtu.be/D5iRrG-tCic",
+    thumb: "thumbnail-alcatraz.png",
+    duration: "27:44 min.",
+    category: "Bonus"
+  }
+];
+
+function isUnlocked(video) {
+  if (!video.release) return true;
+  return new Date() >= new Date(video.release);
+}
+
+function createVideoCard(video) {
+  const unlocked = isUnlocked(video);
+  const imagePath = `assets/images/thumbnails/${video.thumb}`;
+
+  if (!unlocked) {
+    return `
+      <article class="cinema-card locked-video">
+        <div class="cinema-thumb-wrap">
+          <img src="${imagePath}" alt="${video.title}">
+          <div class="cinema-lock">🔒 Erscheint am 07.06.2026 um 18:00 Uhr</div>
+        </div>
+        <div class="cinema-content">
+          <span>${video.category} · ${video.duration}</span>
+          <h3>${video.title}</h3>
+          <button class="cinema-btn disabled-btn">Noch nicht verfügbar</button>
+        </div>
+      </article>
+    `;
+  }
+
+  return `
+    <article class="cinema-card">
+      <a href="${video.link}" target="_blank" class="cinema-thumb-wrap">
+        <img src="${imagePath}" alt="${video.title}">
+        <div class="play-icon">▶</div>
+      </a>
+      <div class="cinema-content">
+        <span>${video.category} · ${video.duration}</span>
+        <h3>${video.title}</h3>
+        <a href="${video.link}" target="_blank" class="cinema-btn">Jetzt ansehen</a>
+      </div>
+    </article>
+  `;
+}
+
+function renderVideos(containerId, filterFn) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = videos.filter(filterFn).map(createVideoCard).join("");
+}
+
+renderVideos("latestVideos", video => video.latest);
+renderVideos("germanyVideos", video => video.category === "Deutschland");
+renderVideos("internationalVideos", video => video.category === "International");
+renderVideos("missingVideos", video => video.category === "Vermisste");
+</script>
+
+<script src="js/save.js"></script>
+
+</body>
+</html>

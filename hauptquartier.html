@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Hauptquartier – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="hq-app">
+
+    <header class="hq-header">
+      <a href="index.html" class="back-link">← Zurück zur Stadtkarte</a>
+
+      <h1>Hauptquartier</h1>
+
+      <p>
+        Du betrittst das Ermittlungszentrum von Cold Case City.
+        Wähle eine Abteilung, öffne den passenden Aktenschrank
+        und starte deine nächste Ermittlung.
+      </p>
+
+    </header>
+
+    <section class="hq-room">
+
+      <div class="cabinet-title">
+        <span>Polizeistation · Ermittlungsarchiv</span>
+        <h2>Wähle eine Abteilung</h2>
+      </div>
+
+      <div class="category-grid">
+
+        <a href="deutschland.html" class="category-drawer">
+          <span>Schublade 01</span>
+          <strong>Deutschland</strong>
+          <small>Deutsche True-Crime-Fälle</small>
+        </a>
+
+        <a href="international.html" class="category-drawer">
+          <span>Schublade 02</span>
+          <strong>International</strong>
+          <small>Fälle aus aller Welt</small>
+        </a>
+
+        <a href="vermisste.html" class="category-drawer">
+          <span>Schublade 03</span>
+          <strong>Vermisste</strong>
+          <small>Spurlos verschwunden</small>
+        </a>
+
+        <a href="serienmoerder.html" class="category-drawer">
+          <span>Schublade 04</span>
+          <strong>Serienmörder</strong>
+          <small>Dunkle Täterprofile</small>
+        </a>
+
+        <a href="tierische.html" class="category-drawer">
+          <span>Schublade 05</span>
+          <strong>Tierische Fälle</strong>
+          <small>Rätselhafte Spuren</small>
+        </a>
+
+        <a href="bonusfaelle.html"
+           class="category-drawer locked"
+           id="bonusDrawer">
+
+          <span>Schublade 06</span>
+
+          <strong>
+            Bonusfälle
+          </strong>
+
+          <small id="bonusText">
+            Freischaltung ab 10 gelösten Fällen
+          </small>
+
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+
+    const solvedCases =
+      Number(localStorage.getItem("solvedCases") || 0);
+
+    const bonusDrawer =
+      document.getElementById("bonusDrawer");
+
+    const bonusText =
+      document.getElementById("bonusText");
+
+    if (solvedCases >= 10) {
+
+      bonusDrawer.classList.remove("locked");
+
+      bonusText.innerHTML =
+        "Geheime Elite-Akten verfügbar";
+
+    } else {
+
+      bonusDrawer.addEventListener("click", function(e) {
+
+        e.preventDefault();
+
+        alert(
+          "Bonusfälle werden ab 10 gelösten Fällen freigeschaltet."
+        );
+
+      });
+
+    }
+
+  </script>
+
+  <script src="js/save.js"></script>
+
+</body>
+</html>

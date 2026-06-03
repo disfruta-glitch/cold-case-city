@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akademie | Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+  <header class="hq-header">
+    <h1>Cold Case City Akademie</h1>
+    <p>Bestehe Prüfungen, sammle Abzeichen und erstelle deinen persönlichen Ermittlerausweis.</p>
+  </header>
+
+  <section class="academy-visual-hero">
+    <img src="assets/images/academy/academy-main.png" alt="Cold Case City Akademie">
+    <div class="academy-visual-overlay">
+      <span class="command-badge">Ausbildungszentrum</span>
+      <h2>Deine Ermittlerlaufbahn beginnt hier</h2>
+      <p>Analysiere Tatorte, erkenne Lügen und arbeite dich bis zum Chefinspektor hoch.</p>
+    </div>
+  </section>
+
+  <section class="academy-id-generator">
+
+    <div class="html-academy-id" id="academyIdCard">
+      <div class="html-id-left">
+        <div class="html-id-logo">CCC</div>
+        <div class="html-id-photo">DETEKTIV</div>
+        <div class="html-id-barcode"></div>
+      </div>
+
+      <div class="html-id-main">
+        <h2>DETEKTIV AKADEMIE</h2>
+        <p>WISSEN • ANALYSE • WAHRHEIT</p>
+
+        <label>NAME</label>
+        <div class="html-id-field" id="academyIdNamePreview">NAME EINTRAGEN</div>
+
+        <label>RANG</label>
+        <div class="html-id-field" id="academyIdRankPreview">Anwärter</div>
+
+        <small>Ausbildungsprogramm: Detektiv / Ermittlungskunst</small>
+      </div>
+
+      <div class="html-id-badge">
+        ★
+        <span>COLD CASE CITY</span>
+      </div>
+    </div>
+
+    <div class="academy-id-controls">
+      <span>Akademie-Ausweis</span>
+      <h2>Dein persönlicher Ermittlerausweis</h2>
+      <p>Trage deinen Namen ein. Dein Rang wird automatisch übernommen.</p>
+
+      <input id="academyNameInput" type="text" placeholder="Dein Name">
+
+      <button class="command-btn" onclick="updateAcademyId()">Ausweis aktualisieren</button>
+      <button class="command-btn" onclick="downloadAcademyId()">Ausweis herunterladen</button>
+
+      <canvas id="academyIdCanvas" width="1200" height="700" style="display:none;"></canvas>
+    </div>
+
+  </section>
+
+  <section class="academy-id-card">
+    <div><span>Akademie-Status</span><strong id="academyRank">Anwärter</strong></div>
+    <div><span>Bestandene Prüfungen</span><strong id="academyPassed">0/6</strong></div>
+    <div><span>Akademie-XP</span><strong id="academyXP">0</strong></div>
+    <div><span>Zertifikate</span><strong id="academyCertificates">0</strong></div>
+  </section>
+
+  <section class="academy-layout">
+
+    <div class="academy-levels">
+      <button class="academy-level active" onclick="openAcademyExam('exam1', this)"><span>Stufe 01</span><strong>Ermittleranwärter</strong><small>Grundlagenprüfung</small></button>
+      <button class="academy-level" onclick="openAcademyExam('exam2', this)"><span>Stufe 02</span><strong>Spurensicherer</strong><small>Tatortanalyse</small></button>
+      <button class="academy-level" onclick="openAcademyExam('exam3', this)"><span>Stufe 03</span><strong>Verhörspezialist</strong><small>Aussagen prüfen</small></button>
+      <button class="academy-level" onclick="openAcademyExam('exam4', this)"><span>Stufe 04</span><strong>Profiler</strong><small>Täterprofil</small></button>
+      <button class="academy-level" onclick="openAcademyExam('exam5', this)"><span>Stufe 05</span><strong>Cold Case Ermittler</strong><small>Alte Akten</small></button>
+      <button class="academy-level" onclick="openAcademyExam('exam6', this)"><span>Stufe 06</span><strong>Chefinspektor</strong><small>Abschlussprüfung</small></button>
+    </div>
+
+    <div class="academy-exam-area">
+
+      <section id="exam1" class="academy-exam active-exam">
+        <img class="academy-exam-image" src="assets/images/academy/academy-main.png" alt="">
+        <span>Prüfung 01</span>
+        <h2>Ermittleranwärter</h2>
+        <p>Was ist ein Alibi?</p>
+        <div class="exam-options">
+          <button onclick="answerExam('exam1', false)">Eine Vermutung über das Motiv.</button>
+          <button onclick="answerExam('exam1', true)">Ein Nachweis, dass eine Person zur Tatzeit woanders war.</button>
+          <button onclick="answerExam('exam1', false)">Ein Beweisstück.</button>
+        </div>
+        <p id="exam1Result" class="exam-result">Wähle die richtige Antwort.</p>
+      </section>
+
+      <section id="exam2" class="academy-exam">
+        <img class="academy-exam-image" src="assets/images/academy/academy-crimescene.png" alt="">
+        <span>Prüfung 02</span>
+        <h2>Spurensicherer</h2>
+        <p>Welche drei Spuren sind entscheidend?</p>
+        <div class="exam-options">
+          <button onclick="answerExam('exam2', true)">Offenes Fenster, Uhr, Schlüssel.</button>
+          <button onclick="answerExam('exam2', false)">Lampe, Wandfarbe, Teppich.</button>
+          <button onclick="answerExam('exam2', false)">Schreibtisch, Türschild, Vorhang.</button>
+        </div>
+        <p id="exam2Result" class="exam-result">Wähle die entscheidenden Spuren.</p>
+      </section>
+
+      <section id="exam3" class="academy-exam">
+        <img class="academy-exam-image" src="assets/images/academy/academy-interrogation.png" alt="">
+        <span>Prüfung 03</span>
+        <h2>Verhörspezialist</h2>
+        <p>Ein Verdächtiger ändert mehrfach seine Aussage. Was tust du?</p>
+        <div class="exam-options">
+          <button onclick="answerExam('exam3', false)">Sofort beschuldigen.</button>
+          <button onclick="answerExam('exam3', true)">Widersprüche dokumentieren und gezielt nachfragen.</button>
+          <button onclick="answerExam('exam3', false)">Aussage ignorieren.</button>
+        </div>
+        <p id="exam3Result" class="exam-result">Wähle die richtige Strategie.</p>
+      </section>
+
+      <section id="exam4" class="academy-exam">
+        <img class="academy-exam-image" src="assets/images/academy/academy-profiler.png" alt="">
+        <span>Prüfung 04</span>
+        <h2>Profiler</h2>
+        <p>Was gehört zu einem Täterprofil?</p>
+        <div class="exam-options">
+          <button onclick="answerExam('exam4', true)">Verhalten, Muster, Risiko und Motivation.</button>
+          <button onclick="answerExam('exam4', false)">Nur der Name.</button>
+          <button onclick="answerExam('exam4', false)">Nur die Tatwaffe.</button>
+        </div>
+        <p id="exam4Result" class="exam-result">Erstelle das Profil.</p>
+      </section>
+
+      <section id="exam5" class="academy-exam">
+        <img class="academy-exam-image" src="assets/images/academy/academy-coldcase.png" alt="">
+        <span>Prüfung 05</span>
+        <h2>Cold Case Ermittler</h2>
+        <p>Was ist bei alten Fällen besonders wichtig?</p>
+        <div class="exam-options">
+          <button onclick="answerExam('exam5', false)">Alte Theorien wiederholen.</button>
+          <button onclick="answerExam('exam5', true)">Alte Hinweise mit neuen Methoden bewerten.</button>
+          <button onclick="answerExam('exam5', false)">Nur Zeugenaussagen zählen.</button>
+        </div>
+        <p id="exam5Result" class="exam-result">Bewerte die alte Akte.</p>
+      </section>
+
+      <section id="exam6" class="academy-exam">
+        <img class="academy-exam-image" src="assets/images/academy/academy-chief.png" alt="">
+        <span>Prüfung 06</span>
+        <h2>Chefinspektor</h2>
+        <p>Eine gute Ermittlung braucht vor allem:</p>
+        <div class="exam-options">
+          <button onclick="answerExam('exam6', false)">Schnelle Schuldzuweisung.</button>
+          <button onclick="answerExam('exam6', false)">Nur Bauchgefühl.</button>
+          <button onclick="answerExam('exam6', true)">Beweise, Logik, Geduld und Dokumentation.</button>
+        </div>
+        <p id="exam6Result" class="exam-result">Bestehe die Abschlussprüfung.</p>
+      </section>
+
+    </div>
+  </section>
+
+  <section class="academy-badges">
+    <div class="cabinet-title">
+      <span>Trophäenwand</span>
+      <h2>Deine Abzeichen</h2>
+    </div>
+
+    <div class="badge-grid">
+      <div id="badge-exam1" class="academy-badge">🎖 Ermittleranwärter</div>
+      <div id="badge-exam2" class="academy-badge">🎖 Spurensicherer</div>
+      <div id="badge-exam3" class="academy-badge">🎖 Verhörspezialist</div>
+      <div id="badge-exam4" class="academy-badge">🎖 Profiler</div>
+      <div id="badge-exam5" class="academy-badge">🎖 Cold Case Ermittler</div>
+      <div id="badge-exam6" class="academy-badge">🎖 Chefinspektor</div>
+    </div>
+  </section>
+
+  <section class="academy-certificate visual-certificate">
+    <img src="assets/images/academy/academy-certificate.png" alt="">
+    <div class="certificate-overlay">
+      <span>Zertifikatsraum</span>
+      <h2 id="certificateTitle">Noch kein Abschlusszertifikat</h2>
+      <p id="certificateText">Bestehe alle sechs Prüfungen, um dein Zertifikat freizuschalten.</p>
+    </div>
+  </section>
+
+  <section class="black-academy-preview">
+    <img src="assets/images/academy/academy-black.png" alt="">
+    <div>
+      <span>Geheimprüfung</span>
+      <h2>Schwarze Akademie</h2>
+      <p>Dieser Bereich wird später für Meisterdetektive freigeschaltet.</p>
+    </div>
+  </section>
+
+  <section class="quick-actions">
+    <a href="index.html">Zur Stadtkarte</a>
+    <a href="labor.html">Rätsellabor</a>
+    <a href="ermittlerzentrale.html">Ermittlerzentrale</a>
+    <a href="halloffame.html">Hall of Fame</a>
+  </section>
+
+</main>
+
+<script src="js/save.js"></script>
+<script src="js/akademie.js"></script>
+</body>
+</html>

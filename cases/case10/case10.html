@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 10 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case10.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../serienmoerder.html" class="back-link">
+        ← Zurück zu Serienmörder
+      </a>
+
+      <p class="case-number">Akte 10</p>
+
+      <h1>Der Nachtjäger von Chicago</h1>
+
+      <p class="case-intro">
+        Zwischen 1998 und 2001 verschwanden in Chicago mehrere Menschen
+        spurlos nach nächtlichen Spaziergängen. Die Polizei ging zunächst
+        von unabhängigen Fällen aus, bis ein gemeinsames Muster entdeckt wurde.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Alle Opfer wurden zuletzt in der Nähe desselben Industriegebiets gesehen.
+        Zeugen berichteten von einem dunklen Lieferwagen, der mehrfach in den
+        Akten auftauchte. Trotz jahrelanger Ermittlungen konnte kein Täter
+        überführt werden.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          An drei Tatorten wurden identische Reifenspuren gefunden.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Ein Zeuge sah einen Mann mit Arbeitskleidung in der Nähe
+          eines verlassenen Lagerhauses.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Die Fahrzeugregistrierung führte zu einer Transportfirma,
+          deren Besitzer mehrfach falsche Aussagen machte.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="james">
+          James Cooper<br>
+          <small>Ehemaliger Lagerarbeiter</small>
+        </button>
+
+        <button class="suspect" data-suspect="michael">
+          Michael Ross<br>
+          <small>Nachtwächter</small>
+        </button>
+
+        <button class="suspect" data-suspect="victor">
+          Victor Hale<br>
+          <small>Firmenbesitzer</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer war der Nachtjäger von Chicago?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled">
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case10.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 19 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case19.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../bonusfaelle.html" class="back-link">
+        ← Zurück zu Bonusfälle
+      </a>
+
+      <p class="case-number">BONUSAKTE 19</p>
+
+      <h1>Jack the Ripper</h1>
+
+      <p class="case-intro">
+        London, 1888. Im Stadtteil Whitechapel versetzte eine Mordserie die Bevölkerung
+        in Angst. Der Täter wurde nie gefasst und ging als Jack the Ripper in die
+        Kriminalgeschichte ein.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Die Morde folgten einem brutalen Muster. Zahlreiche Verdächtige wurden genannt,
+        doch keiner konnte zweifelsfrei überführt werden. Briefe an die Presse verstärkten
+        den Mythos um den unbekannten Täter.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Viele Verdächtige wurden historisch diskutiert, aber die Beweislage blieb schwach.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Die berühmten Ripper-Briefe sind umstritten und könnten teilweise Fälschungen sein.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Offiziell wurde Jack the Ripper nie eindeutig identifiziert.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Theorien</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="unknown">
+          Unbekannter Täter<br>
+          <small>Offiziell nie identifiziert</small>
+        </button>
+
+        <button class="suspect" data-suspect="doctor">
+          Arzt aus Whitechapel<br>
+          <small>Populäre Theorie</small>
+        </button>
+
+        <button class="suspect" data-suspect="royal">
+          Königliche Verschwörung<br>
+          <small>Mythos-Theorie</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Schlussfolgerung</h2>
+
+      <p>
+        Welche Schlussfolgerung ist anhand der gesicherten historischen Aktenlage am korrektesten?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case19.js"></script>
+
+</body>
+</html>

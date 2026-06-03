@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Ermittlerzentrale | Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main class="hq-app">
+
+    <header class="hq-header">
+      <h1>Ermittlerzentrale</h1>
+      <p>
+        Hier laufen alle Spuren zusammen. Überwache die True Crime Weltkarte,
+        starte Analysen, scanne neue Fälle und öffne das TRUE CRIME TV Archiv.
+      </p>
+    </header>
+
+    <section class="detective-panel">
+      <div>
+        <span>Rang</span>
+        <strong id="playerRank">Anwärter</strong>
+      </div>
+
+      <div>
+        <span>Level</span>
+        <strong id="playerLevel">1</strong>
+      </div>
+
+      <div>
+        <span>XP</span>
+        <strong id="playerXP">0</strong>
+      </div>
+
+      <div>
+        <span>Gelöste Fälle</span>
+        <strong id="solvedCases">0</strong>
+      </div>
+    </section>
+
+    <section class="command-hero">
+      <span class="command-badge">Live-Zentrale</span>
+
+      <h2>True Crime Weltkarte</h2>
+
+      <p>
+        Beobachte reale Tatorte, mysteriöse Vermisstenfälle, historische Kriminalfälle
+        und die dunklen Spuren echter Verbrechen auf der interaktiven Weltkarte.
+      </p>
+
+      <div class="map-stats">
+        <div>
+          <span>Markierte Fälle</span>
+          <strong>125+</strong>
+        </div>
+
+        <div>
+          <span>Länder</span>
+          <strong>35+</strong>
+        </div>
+
+        <div>
+          <span>Vermisstenfälle</span>
+          <strong>40+</strong>
+        </div>
+
+        <div>
+          <span>Serienmörder</span>
+          <strong>20+</strong>
+        </div>
+      </div>
+
+      <div class="world-map-frame">
+        <iframe
+          src="https://www.google.com/maps/d/embed?mid=1hx-m-RLqt7VwFwvyEZ4SYuRbgK0EL0g"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <section class="case-analyzer">
+      <div class="analyzer-left">
+        <span class="command-badge">TRUE CRIME TV Analyse</span>
+
+        <h2>Fallscanner</h2>
+
+        <p>
+          Starte den Analysevorgang. Die Ermittlerzentrale durchsucht dein TRUE CRIME TV Archiv
+          und schlägt dir automatisch einen Fall vor.
+        </p>
+
+        <div class="analyzer-screen">
+          <p id="caseAnalyzerText">System bereit. Warte auf Analysebefehl.</p>
+        </div>
+
+        <div class="analyzer-progress">
+          <div id="caseAnalyzerProgress"></div>
+        </div>
+
+        <button class="command-btn" onclick="analyzeRandomCase()">
+          Fallanalyse starten
+        </button>
+      </div>
+
+      <div class="analyzer-result" id="analyzerResult">
+        <div class="result-placeholder">
+          <span>Kein Fall geladen</span>
+          <strong>Analyse starten</strong>
+          <p>Nach dem Scan erscheint hier ein zufälliges YouTube-Video aus deinem Archiv.</p>
+        </div>
+
+        <img id="analyzedCaseImage" src="" alt="" class="hidden-case-image">
+
+        <div class="analyzed-case-content">
+          <span id="analyzedCaseCategory">Archiv</span>
+          <h3 id="analyzedCaseTitle">Noch kein Fall ausgewählt</h3>
+          <p id="analyzedCaseDescription">Starte den Scanner, um einen Fall zu laden.</p>
+
+          <div class="daily-case-meta">
+            <div>
+              <span>Kategorie</span>
+              <strong id="analyzedCaseCategoryBox">--</strong>
+            </div>
+
+            <div>
+              <span>Laufzeit</span>
+              <strong id="analyzedCaseRuntime">--:--</strong>
+            </div>
+          </div>
+
+          <a href="#" target="_blank" id="analyzedCaseButton" class="command-btn disabled-case-link">
+            Erst Analyse starten
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-grid">
+
+      <div class="control-card radar-card">
+        <span>Cold Case Radar</span>
+
+        <div class="radar-visual">
+          <div class="radar-circle">
+            <div class="radar-line"></div>
+          </div>
+        </div>
+
+        <h3 id="radarTitle">Radar bereit</h3>
+
+        <p id="radarText">
+          Starte den Scan und suche nach neuen Spuren im Archiv.
+        </p>
+
+        <div class="scan-progress">
+          <div id="scanProgressFill"></div>
+        </div>
+
+        <button class="command-btn" onclick="scanRadar()">
+          Radar-Scan starten
+        </button>
+      </div>
+
+      <div class="control-card terminal-card">
+        <span>Ermittler-Automat</span>
+
+        <div class="terminal-screen">
+          <p id="detectiveScanText">
+            Analysemodul bereit.
+          </p>
+        </div>
+
+        <h3 id="detectiveTypeTitle">Unbekannter Ermittlertyp</h3>
+
+        <p id="detectiveTypeText">
+          Starte die Analyse und finde heraus, welcher Ermittlertyp du bist.
+        </p>
+
+        <button class="command-btn" onclick="generateDetectiveType()">
+          Ermittlerprofil analysieren
+        </button>
+      </div>
+
+      <div class="control-card alert-card">
+        <span>Cold Case Alarm</span>
+
+        <h3 id="alertTitle">Keine neue Akte</h3>
+
+        <p id="alertText">
+          Warte auf eingehende Meldungen aus dem Archiv.
+        </p>
+
+        <button class="command-btn" onclick="generateColdCaseAlert()">
+          Neue Akte empfangen
+        </button>
+      </div>
+
+    </section>
+
+    <section class="world-stat-section">
+      <div class="cabinet-title">
+        <span>Globale Fallstatistik</span>
+        <h2>Weltweite Ermittlungsdaten</h2>
+      </div>
+
+      <div class="stats-board">
+        <div>
+          <span>Cold Cases weltweit</span>
+          <strong>250.000+</strong>
+        </div>
+
+        <div>
+          <span>Aktive Vermisstenfälle</span>
+          <strong>100.000+</strong>
+        </div>
+
+        <div>
+          <span>Historische Fallakten</span>
+          <strong>1 Mio.+</strong>
+        </div>
+
+        <div>
+          <span>Cold Case City Akten</span>
+          <strong>20</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="unlock-terminal">
+      <span>Freischaltungen</span>
+
+      <h2>Ermittlerzentrale Fortschritt</h2>
+
+      <div class="unlock-grid">
+        <div>
+          <strong>5 Fälle</strong>
+          <p>Radar-Zentrale aktiv</p>
+        </div>
+
+        <div>
+          <strong>10 Fälle</strong>
+          <p>Bonus-Akten sichtbar</p>
+        </div>
+
+        <div>
+          <strong>15 Fälle</strong>
+          <p>FBI-Archiv vorbereitet</p>
+        </div>
+
+        <div>
+          <strong>20 Fälle</strong>
+          <p>Meisterdetektiv-Terminal</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-actions">
+      <a href="index.html">Zur Stadtkarte</a>
+      <a href="hauptquartier.html">Hauptquartier</a>
+      <a href="dokukino.html">TRUE CRIME TV</a>
+      <a href="books.html">Bibliothek</a>
+      <a href="halloffame.html">Hall of Fame</a>
+      <a href="shop.html">Asservatenkammer</a>
+    </section>
+
+  </main>
+
+  <script src="js/save.js"></script>
+  <script src="js/ermittlerzentrale.js"></script>
+</body>
+</html>

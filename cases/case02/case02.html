@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 02 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case02.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+      <a href="../../index.html" class="back-link">← Zurück nach Cold Case City</a>
+
+      <p class="case-number">Akte 02</p>
+      <h1>Der Brief ohne Absender</h1>
+
+      <p class="case-intro">
+        Vor 11 Jahren wurde der Journalist Adrian Vogt tot in seinem Büro gefunden.
+        Auf seinem Schreibtisch lag ein ungeöffneter Brief ohne Absender.
+        Die Polizei sprach damals von einem Unfall. Doch die Akte erzählt eine andere Geschichte.
+      </p>
+    </header>
+
+    <section class="case-box">
+      <h2>Fallakte</h2>
+      <p>
+        Adrian recherchierte kurz vor seinem Tod über Korruption im alten Rathaus.
+        Sein Computer wurde gelöscht, sein Notizbuch verschwand und die Tür zu seinem Büro
+        war von innen abgeschlossen.
+      </p>
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Der Brief enthielt nur einen Satz: „Du hast zu tief gegraben.“
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Am Fensterrahmen fand man frische Kratzspuren, obwohl das Fenster angeblich
+          seit Jahren nicht geöffnet werden konnte.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          In Adrians Kalender stand für den Abend seines Todes ein Treffen mit den Initialen „L.M.“
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="leon">
+          Leon Mertens<br>
+          <small>Stadtrat</small>
+        </button>
+
+        <button class="suspect" data-suspect="sarah">
+          Sarah Vogt<br>
+          <small>Schwester des Opfers</small>
+        </button>
+
+        <button class="suspect" data-suspect="hausmeister">
+          Paul Reimer<br>
+          <small>Hausmeister</small>
+        </button>
+
+      </div>
+    </section>
+
+    <section class="case-box">
+      <h2>Deine Entscheidung</h2>
+      <p>
+        Wer war deiner Meinung nach für Adrians Tod verantwortlich?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case02.js"></script>
+</body>
+</html>

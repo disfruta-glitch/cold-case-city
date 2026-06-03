@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 08 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case08.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../vermisste.html" class="back-link">
+        ← Zurück zu Vermisste
+      </a>
+
+      <p class="case-number">Akte 08</p>
+
+      <h1>Das Mädchen vom Jahrmarkt</h1>
+
+      <p class="case-intro">
+        Während eines Sommerjahrmarkts in einer amerikanischen Kleinstadt
+        verschwand die 13-jährige Emily Harper spurlos. Tausende Menschen waren
+        auf dem Gelände, doch niemand will gesehen haben, wie sie verschwand.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Emily wurde zuletzt in der Nähe des alten Spiegelkabinetts gesehen.
+        Ihre Mutter wartete am Riesenrad auf sie. Als Emily nicht zurückkam,
+        begann eine Suche, die bis heute keine eindeutige Antwort brachte.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Ein Schausteller gab an, Emily mit einem Mann in einer roten Jacke
+          gesehen zu haben.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Hinter dem Spiegelkabinett fand man Emilys Haarspange neben
+          Reifenspuren eines Lieferwagens.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Ein Mitarbeiter verließ den Jahrmarkt früher als geplant und tauchte
+          erst zwei Tage später wieder auf.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="caleb">
+          Caleb Turner<br>
+          <small>Schausteller</small>
+        </button>
+
+        <button class="suspect" data-suspect="ron">
+          Ron Miller<br>
+          <small>Sicherheitsmann</small>
+        </button>
+
+        <button class="suspect" data-suspect="lisa">
+          Lisa Ward<br>
+          <small>Freundin der Familie</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer war für Emilys Verschwinden verantwortlich?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case08.js"></script>
+
+</body>
+</html>

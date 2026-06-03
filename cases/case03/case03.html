@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 03 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case03.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../deutschland.html" class="back-link">
+        ← Zurück zum Aktenschrank
+      </a>
+
+      <p class="case-number">Akte 03</p>
+
+      <h1>Die Akte im Kellerarchiv</h1>
+
+      <p class="case-intro">
+        Im Keller des alten Polizeipräsidiums wurde eine versiegelte Akte entdeckt.
+        Die Unterlagen waren über 30 Jahre verschwunden. Der ursprüngliche Ermittler
+        starb kurz nach Beginn der Untersuchungen unter mysteriösen Umständen.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Laut den Unterlagen verschwand im Jahr 1994 ein wichtiger Zeuge,
+        nachdem er angekündigt hatte, vor Gericht auszusagen.
+        Drei Personen standen damals im Fokus der Ermittlungen.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+
+        <h3>Hinweis 1</h3>
+
+        <p>
+          Der verschwundene Zeuge führte mehrere Telefonate mit einem
+          ehemaligen Kriminalbeamten.
+        </p>
+
+      </article>
+
+      <article class="case-card">
+
+        <h3>Hinweis 2</h3>
+
+        <p>
+          Ein verschwundener Ordner tauchte Jahre später im Kellerarchiv auf.
+          Mehrere Seiten waren entfernt worden.
+        </p>
+
+      </article>
+
+      <article class="case-card">
+
+        <h3>Hinweis 3</h3>
+
+        <p>
+          Ein anonymer Brief enthielt den Satz:
+          „Suche nach dem Mann mit dem Schlüssel.“
+        </p>
+
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="weber">
+          Hans Weber<br>
+          <small>Ehemaliger Ermittler</small>
+        </button>
+
+        <button class="suspect" data-suspect="kraus">
+          Peter Kraus<br>
+          <small>Gerichtsangestellter</small>
+        </button>
+
+        <button class="suspect" data-suspect="richter">
+          Martin Richter<br>
+          <small>Zeuge im Verfahren</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer war für das Verschwinden des Zeugen verantwortlich?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case03.js"></script>
+
+</body>
+</html>

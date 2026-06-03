@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 17 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case17.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../bonusfaelle.html" class="back-link">
+        ← Zurück zu Bonusfälle
+      </a>
+
+      <p class="case-number">BONUSAKTE 17</p>
+
+      <h1>Das Rätsel des Dyatlov Pass</h1>
+
+      <p class="case-intro">
+        Im Februar 1959 verschwanden neun erfahrene Wanderer im Uralgebirge.
+        Wochen später wurden ihre Leichen unter mysteriösen Umständen gefunden.
+        Bis heute zählt der Fall zu den rätselhaftesten Ereignissen der Geschichte.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Das Zelt der Gruppe war von innen aufgeschlitzt worden.
+        Die Wanderer verließen es mitten in der Nacht bei eisigen Temperaturen.
+        Einige Opfer wurden barfuß gefunden, andere hatten schwere innere Verletzungen,
+        jedoch kaum äußere Wunden.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Es gab keine eindeutigen Spuren eines Angriffs durch andere Menschen.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Die Wetterbedingungen waren extrem und eine Lawine wurde lange diskutiert.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Moderne Untersuchungen halten ein Naturereignis in Verbindung mit einer
+          kleinen Schneelawine für die wahrscheinlichste Erklärung.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Theorien</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="military">
+          Geheimes Militärprojekt<br>
+          <small>Vertuschung</small>
+        </button>
+
+        <button class="suspect" data-suspect="creature">
+          Unbekanntes Wesen<br>
+          <small>Kryptid-Theorie</small>
+        </button>
+
+        <button class="suspect" data-suspect="avalanche">
+          Schneelawine<br>
+          <small>Naturereignis</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Schlussfolgerung</h2>
+
+      <p>
+        Welche Theorie erscheint heute am wahrscheinlichsten?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case17.js"></script>
+
+</body>
+</html>

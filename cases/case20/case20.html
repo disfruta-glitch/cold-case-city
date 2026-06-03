@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 20 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case20.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../bonusfaelle.html" class="back-link">
+        ← Zurück zu Bonusfälle
+      </a>
+
+      <p class="case-number">BONUSAKTE 20</p>
+
+      <h1>DB Cooper</h1>
+
+      <p class="case-intro">
+        Am 24. November 1971 entführte ein Mann unter dem Namen Dan Cooper
+        ein Flugzeug in den USA, erpresste 200.000 Dollar und sprang während
+        des Fluges mit einem Fallschirm ab. Danach verschwand er spurlos.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Trotz einer der größten FBI-Ermittlungen der Geschichte wurde DB Cooper
+        nie eindeutig identifiziert. Ein Teil des Lösegelds wurde Jahre später
+        an einem Flussufer gefunden, doch der Täter selbst blieb verschwunden.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Cooper wirkte ruhig, vorbereitet und kannte sich offenbar mit Flugzeugen aus.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Der Sprung erfolgte nachts, bei schlechtem Wetter und über schwierigem Gelände.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Bis heute konnte kein Verdächtiger offiziell als DB Cooper bestätigt werden.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Theorien</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="survived">
+          Cooper überlebte<br>
+          <small>Er entkam mit dem Geld</small>
+        </button>
+
+        <button class="suspect" data-suspect="unknown">
+          Unbekannter Täter<br>
+          <small>Offiziell nie identifiziert</small>
+        </button>
+
+        <button class="suspect" data-suspect="died">
+          Cooper starb beim Sprung<br>
+          <small>Unfall-Theorie</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Schlussfolgerung</h2>
+
+      <p>
+        Welche Aussage ist anhand der offiziellen Aktenlage am korrektesten?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case20.js"></script>
+
+</body>
+</html>

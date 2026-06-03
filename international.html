@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>International – Cold Case City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+    <header class="hq-header">
+
+        <a href="hauptquartier.html" class="back-link">
+            ← Zurück zum Hauptquartier
+        </a>
+
+        <h1>Internationale Fälle</h1>
+
+        <p>
+            Hier findest du Cold Cases aus aller Welt. Jede gelöste Akte bringt dich
+            tiefer in die dunklen Archive von Cold Case City.
+        </p>
+
+    </header>
+
+    <section class="case-category">
+
+        <h2>Internationale Akten</h2>
+
+        <div class="file-cabinet">
+
+            <!-- AKTE 04 -->
+
+            <a href="cases/case04/case04.html"
+               class="case-folder"
+               id="akte04">
+
+                <div class="folder-tab">
+                    AKTE 04
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Die Frau im Hotelzimmer</h3>
+
+                    <div class="folder-info">
+                        <span>⭐ Leicht</span>
+                        <span>🏆 150 XP</span>
+                    </div>
+
+                    <div class="folder-status available" id="status04">
+                        VERFÜGBAR
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- AKTE 05 -->
+
+            <a href="cases/case05/case05.html"
+               class="case-folder locked-folder"
+               id="akte05">
+
+                <div class="folder-tab">
+                    AKTE 05
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Der Schatten von Lakewood</h3>
+
+                    <div class="folder-info">
+                        <span>⭐⭐ Mittel</span>
+                        <span>🏆 200 XP</span>
+                    </div>
+
+                    <div class="folder-status locked-status" id="status05">
+                        GESPERRT
+                    </div>
+
+                </div>
+
+            </a>
+
+            <!-- AKTE 06 -->
+
+            <a href="cases/case06/case06.html"
+               class="case-folder locked-folder"
+               id="akte06">
+
+                <div class="folder-tab">
+                    AKTE 06
+                </div>
+
+                <div class="folder-content">
+
+                    <h3>Das Signal aus Reykjavik</h3>
+
+                    <div class="folder-info">
+                        <span>⭐⭐⭐ Schwer</span>
+                        <span>🏆 300 XP</span>
+                    </div>
+
+                    <div class="folder-status locked-status" id="status06">
+                        GESPERRT
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const case04Solved = localStorage.getItem("case04Solved") === "true";
+const case05Solved = localStorage.getItem("case05Solved") === "true";
+const case06Solved = localStorage.getItem("case06Solved") === "true";
+
+if (case04Solved) {
+    const status04 = document.getElementById("status04");
+    status04.innerHTML = "✓ GELÖST";
+    status04.style.background = "#1f7a38";
+}
+
+if (case05Solved) {
+    const status05 = document.getElementById("status05");
+    status05.innerHTML = "✓ GELÖST";
+    status05.style.background = "#1f7a38";
+}
+
+if (case06Solved) {
+    const status06 = document.getElementById("status06");
+    status06.innerHTML = "✓ GELÖST";
+    status06.style.background = "#1f7a38";
+}
+
+/* AKTE 05 FREISCHALTEN */
+
+if (case04Solved) {
+    const akte05 = document.getElementById("akte05");
+    const status05 = document.getElementById("status05");
+
+    akte05.classList.remove("locked-folder");
+
+    if (!case05Solved) {
+        status05.innerHTML = "FREIGESCHALTET";
+        status05.classList.remove("locked-status");
+        status05.classList.add("available");
+    }
+}
+
+/* AKTE 06 FREISCHALTEN */
+
+if (case05Solved) {
+    const akte06 = document.getElementById("akte06");
+    const status06 = document.getElementById("status06");
+
+    akte06.classList.remove("locked-folder");
+
+    if (!case06Solved) {
+        status06.innerHTML = "FREIGESCHALTET";
+        status06.classList.remove("locked-status");
+        status06.classList.add("available");
+    }
+}
+
+</script>
+
+<script src="js/save.js"></script>
+
+</body>
+</html>

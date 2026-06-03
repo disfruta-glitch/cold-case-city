@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Bonusfälle – Cold Case City</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+    <header class="hq-header">
+
+        <a href="hauptquartier.html" class="back-link">
+            ← Zurück zum Hauptquartier
+        </a>
+
+        <h1>Bonusfälle</h1>
+
+        <p>
+            Diese geheimen Akten sind nur für erfahrene Ermittler zugänglich.
+            Löse mindestens 10 Fälle, um das Bonusarchiv freizuschalten.
+        </p>
+
+    </header>
+
+    <section id="lockedBonus" class="fame-panel">
+        <div class="fame-rank">
+            <span>Bonusarchiv gesperrt</span>
+            <strong>🔒 Zugang verweigert</strong>
+        </div>
+
+        <p style="text-align:center; color:#d7d7d7;">
+            Du brauchst mindestens <strong>10 gelöste Fälle</strong>, um diese Akten zu öffnen.
+        </p>
+
+        <p style="text-align:center; color:#f4d27a;">
+            Aktuell gelöste Fälle: <strong id="currentSolvedLocked">0</strong> / 10
+        </p>
+    </section>
+
+    <section id="bonusContent" class="case-category" style="display:none;">
+
+        <h2>Geheime Bonusakten</h2>
+
+        <div class="file-cabinet">
+
+            <a href="cases/case16/case16.html" class="case-folder" id="akte16">
+                <div class="folder-tab">AKTE 16</div>
+                <div class="folder-content">
+                    <h3>Der Mann von Somerton Beach</h3>
+                    <div class="folder-info">
+                        <span>⭐⭐⭐⭐⭐ Legendär</span>
+                        <span>🏆 500 XP</span>
+                    </div>
+                    <div class="folder-status available" id="status16">VERFÜGBAR</div>
+                </div>
+            </a>
+
+            <a href="cases/case17/case17.html" class="case-folder locked-folder" id="akte17">
+                <div class="folder-tab">AKTE 17</div>
+                <div class="folder-content">
+                    <h3>Das Rätsel des Dyatlov Pass</h3>
+                    <div class="folder-info">
+                        <span>⭐⭐⭐⭐⭐ Legendär</span>
+                        <span>🏆 500 XP</span>
+                    </div>
+                    <div class="folder-status locked-status" id="status17">GESPERRT</div>
+                </div>
+            </a>
+
+            <a href="cases/case18/case18.html" class="case-folder locked-folder" id="akte18">
+                <div class="folder-tab">AKTE 18</div>
+                <div class="folder-content">
+                    <h3>Der Zodiac Killer</h3>
+                    <div class="folder-info">
+                        <span>⭐⭐⭐⭐⭐ Legendär</span>
+                        <span>🏆 600 XP</span>
+                    </div>
+                    <div class="folder-status locked-status" id="status18">GESPERRT</div>
+                </div>
+            </a>
+
+            <a href="cases/case19/case19.html" class="case-folder locked-folder" id="akte19">
+                <div class="folder-tab">AKTE 19</div>
+                <div class="folder-content">
+                    <h3>Jack the Ripper</h3>
+                    <div class="folder-info">
+                        <span>⭐⭐⭐⭐⭐⭐ Mythos</span>
+                        <span>🏆 700 XP</span>
+                    </div>
+                    <div class="folder-status locked-status" id="status19">GESPERRT</div>
+                </div>
+            </a>
+
+            <a href="cases/case20/case20.html" class="case-folder locked-folder" id="akte20">
+                <div class="folder-tab">AKTE 20</div>
+                <div class="folder-content">
+                    <h3>DB Cooper</h3>
+                    <div class="folder-info">
+                        <span>⭐⭐⭐⭐⭐⭐ Mythos</span>
+                        <span>🏆 800 XP</span>
+                    </div>
+                    <div class="folder-status locked-status" id="status20">GESPERRT</div>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const solvedCases = Number(localStorage.getItem("solvedCases") || 0);
+
+const lockedBonus = document.getElementById("lockedBonus");
+const bonusContent = document.getElementById("bonusContent");
+const currentSolvedLocked = document.getElementById("currentSolvedLocked");
+
+currentSolvedLocked.textContent = solvedCases;
+
+if (solvedCases >= 10) {
+    lockedBonus.style.display = "none";
+    bonusContent.style.display = "block";
+}
+
+const case16Solved = localStorage.getItem("case16Solved") === "true";
+const case17Solved = localStorage.getItem("case17Solved") === "true";
+const case18Solved = localStorage.getItem("case18Solved") === "true";
+const case19Solved = localStorage.getItem("case19Solved") === "true";
+const case20Solved = localStorage.getItem("case20Solved") === "true";
+
+function markSolved(statusId) {
+    const status = document.getElementById(statusId);
+    status.innerHTML = "✓ GELÖST";
+    status.style.background = "#1f7a38";
+}
+
+function unlockCase(caseId, statusId, isAlreadySolved) {
+    const akte = document.getElementById(caseId);
+    const status = document.getElementById(statusId);
+
+    akte.classList.remove("locked-folder");
+
+    if (!isAlreadySolved) {
+        status.innerHTML = "FREIGESCHALTET";
+        status.classList.remove("locked-status");
+        status.classList.add("available");
+    }
+}
+
+if (case16Solved) {
+    markSolved("status16");
+    unlockCase("akte17", "status17", case17Solved);
+}
+
+if (case17Solved) {
+    markSolved("status17");
+    unlockCase("akte18", "status18", case18Solved);
+}
+
+if (case18Solved) {
+    markSolved("status18");
+    unlockCase("akte19", "status19", case19Solved);
+}
+
+if (case19Solved) {
+    markSolved("status19");
+    unlockCase("akte20", "status20", case20Solved);
+}
+
+if (case20Solved) {
+    markSolved("status20");
+}
+
+</script>
+
+<script src="js/save.js"></script>
+
+</body>
+</html>

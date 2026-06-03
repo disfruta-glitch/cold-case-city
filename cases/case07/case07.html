@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 07 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case07.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../vermisste.html" class="back-link">
+        ← Zurück zu Vermisste
+      </a>
+
+      <p class="case-number">Akte 07</p>
+
+      <h1>Die verschwundene Wanderin</h1>
+
+      <p class="case-intro">
+        Die 29-jährige Nora Berg verschwand während einer Solo-Wanderung
+        in den norwegischen Bergen. Ihr Rucksack wurde gefunden,
+        von ihr selbst fehlte jedoch jede Spur.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+
+      <h2>Fallakte</h2>
+
+      <p>
+        Nora galt als erfahrene Wanderin. Die Wetterbedingungen waren gut.
+        Ihr letzter bekannter Standort befand sich auf einem beliebten
+        Wanderweg nahe eines abgelegenen Aussichtspunkts.
+      </p>
+
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Eine Kamera zeigte Nora gegen 14:18 Uhr gemeinsam mit einem
+          unbekannten Mann am Parkplatz.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Im Rucksack fand man eine handgeschriebene Notiz mit dem Namen
+          eines lokalen Bergführers.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Ein Zeuge hörte kurz vor Sonnenuntergang einen Streit
+          nahe der alten Berghütte.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="henrik">
+          Henrik Olsen<br>
+          <small>Parkwächter</small>
+        </button>
+
+        <button class="suspect" data-suspect="erik">
+          Erik Lund<br>
+          <small>Bergführer</small>
+        </button>
+
+        <button class="suspect" data-suspect="sven">
+          Sven Jakobsen<br>
+          <small>Hüttenbesitzer</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer war für Noras Verschwinden verantwortlich?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case07.js"></script>
+
+</body>
+</html>

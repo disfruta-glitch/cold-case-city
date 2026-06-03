@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Asservatenkammer – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="hq-app">
+
+  <header class="hq-header">
+    <a href="index.html" class="back-link">← Zurück zur Stadtkarte</a>
+
+    <h1>Asservatenkammer</h1>
+
+    <p>
+      Hier werden besondere Beweisstücke aus deinen gelösten Fällen gesammelt.
+      Jeder abgeschlossene Fall schaltet ein neues Asservat frei.
+    </p>
+  </header>
+
+  <section class="evidence-progress">
+    <h2>Sammlungsfortschritt</h2>
+
+    <p>
+      Gesammelte Asservate:
+      <strong id="evidenceCount">0</strong> / 20
+    </p>
+
+    <div class="progress-bar">
+      <div id="evidenceProgressFill" class="progress-fill"></div>
+    </div>
+  </section>
+
+  <section class="evidence-section">
+    <h2>Fall-Asservate</h2>
+
+    <div class="evidence-grid">
+
+      <div class="evidence-item" data-case="case01Solved">
+        <strong>🎒 Claras Tasche</strong>
+        <span>Akte 01</span>
+      </div>
+
+      <div class="evidence-item" data-case="case02Solved">
+        <strong>✉️ Brief ohne Absender</strong>
+        <span>Akte 02</span>
+      </div>
+
+      <div class="evidence-item" data-case="case03Solved">
+        <strong>🗝️ Kellerarchiv-Schlüssel</strong>
+        <span>Akte 03</span>
+      </div>
+
+      <div class="evidence-item" data-case="case04Solved">
+        <strong>🎫 Flugticket nach Wien</strong>
+        <span>Akte 04</span>
+      </div>
+
+      <div class="evidence-item" data-case="case05Solved">
+        <strong>📷 Letztes Foto</strong>
+        <span>Akte 05</span>
+      </div>
+
+      <div class="evidence-item" data-case="case06Solved">
+        <strong>📡 Funkprotokoll</strong>
+        <span>Akte 06</span>
+      </div>
+
+      <div class="evidence-item" data-case="case07Solved">
+        <strong>🥾 Wanderspur</strong>
+        <span>Akte 07</span>
+      </div>
+
+      <div class="evidence-item" data-case="case08Solved">
+        <strong>🎡 Haarspange</strong>
+        <span>Akte 08</span>
+      </div>
+
+      <div class="evidence-item" data-case="case09Solved">
+        <strong>📱 Letzte Nachricht</strong>
+        <span>Akte 09</span>
+      </div>
+
+      <div class="evidence-item" data-case="case10Solved">
+        <strong>🚐 Reifenspur</strong>
+        <span>Akte 10</span>
+      </div>
+
+      <div class="evidence-item" data-case="case11Solved">
+        <strong>🩸 Roter Fingerabdruck</strong>
+        <span>Akte 11</span>
+      </div>
+
+      <div class="evidence-item" data-case="case12Solved">
+        <strong>🪪 Gefälschter Ausweis</strong>
+        <span>Akte 12</span>
+      </div>
+
+      <div class="evidence-item" data-case="case13Solved">
+        <strong>🐾 Pfotenabdruck</strong>
+        <span>Akte 13</span>
+      </div>
+
+      <div class="evidence-item" data-case="case14Solved">
+        <strong>🦁 Käfigschlüssel</strong>
+        <span>Akte 14</span>
+      </div>
+
+      <div class="evidence-item" data-case="case15Solved">
+        <strong>🌫️ Moor-Kamera</strong>
+        <span>Akte 15</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="evidence-section black-vitrine">
+    <h2>Schwarze Vitrine</h2>
+
+    <p>
+      Diese Asservate stammen aus den geheimen Bonusfällen.
+    </p>
+
+    <div class="evidence-grid">
+
+      <div class="evidence-item bonus-evidence" data-case="case16Solved">
+        <strong>📜 Tamám-Shud-Zettel</strong>
+        <span>Bonusakte 16</span>
+      </div>
+
+      <div class="evidence-item bonus-evidence" data-case="case17Solved">
+        <strong>⛺ Zeltfragment</strong>
+        <span>Bonusakte 17</span>
+      </div>
+
+      <div class="evidence-item bonus-evidence" data-case="case18Solved">
+        <strong>🔐 Zodiac-Chiffre</strong>
+        <span>Bonusakte 18</span>
+      </div>
+
+      <div class="evidence-item bonus-evidence" data-case="case19Solved">
+        <strong>📰 Whitechapel-Brief</strong>
+        <span>Bonusakte 19</span>
+      </div>
+
+      <div class="evidence-item bonus-evidence" data-case="case20Solved">
+        <strong>💵 DB-Cooper-Geldschein</strong>
+        <span>Bonusakte 20</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="masterVitrine" class="master-vitrine locked-master">
+    <h2>🏆 Meisterdetektiv-Auszeichnung</h2>
+    <p id="masterText">
+      Löse alle 20 Fälle, um diese geheime Vitrine freizuschalten.
+    </p>
+  </section>
+
+</main>
+
+<script>
+
+const evidenceItems = document.querySelectorAll(".evidence-item");
+const evidenceCount = document.getElementById("evidenceCount");
+const evidenceProgressFill = document.getElementById("evidenceProgressFill");
+const masterVitrine = document.getElementById("masterVitrine");
+const masterText = document.getElementById("masterText");
+
+let collected = 0;
+
+evidenceItems.forEach(item => {
+  const caseKey = item.dataset.case;
+
+  if (localStorage.getItem(caseKey) === "true") {
+    item.classList.add("unlocked-evidence");
+    collected++;
+  } else {
+    item.classList.add("locked-evidence");
+  }
+});
+
+evidenceCount.textContent = collected;
+
+const percent = Math.min((collected / 20) * 100, 100);
+evidenceProgressFill.style.width = percent + "%";
+
+if (collected >= 20) {
+  masterVitrine.classList.remove("locked-master");
+  masterVitrine.classList.add("unlocked-master");
+
+  masterText.innerHTML =
+    "Du hast alle 20 Asservate gesammelt. Cold Case City erkennt dich als Meisterdetektiv an.";
+}
+
+</script>
+
+<script src="js/save.js"></script>
+
+</body>
+</html>

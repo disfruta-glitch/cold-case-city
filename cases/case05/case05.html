@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Akte 05 – Cold Case City</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="case05.css">
+</head>
+<body>
+
+  <main class="case-app">
+
+    <header class="case-header">
+
+      <a href="../../international.html" class="back-link">
+        ← Zurück zu Internationale Fälle
+      </a>
+
+      <p class="case-number">Akte 05</p>
+
+      <h1>Der Schatten von Lakewood</h1>
+
+      <p class="case-intro">
+        In der kleinen Stadt Lakewood verschwand ein Privatdetektiv,
+        nachdem er eine Reihe mysteriöser Einbrüche untersucht hatte.
+        Zurück blieb nur seine Kamera – mit einem letzten unscharfen Bild.
+      </p>
+
+    </header>
+
+    <section class="case-box">
+      <h2>Fallakte</h2>
+      <p>
+        Der Detektiv untersuchte mehrere Häuser am See. Alle Opfer berichteten,
+        dass sie nachts eine dunkle Gestalt im Garten gesehen hatten.
+        Doch auf keiner Überwachungskamera war ein Gesicht zu erkennen.
+      </p>
+    </section>
+
+    <section class="case-grid">
+
+      <article class="case-card">
+        <h3>Hinweis 1</h3>
+        <p>
+          Auf dem letzten Foto erkennt man eine alte Angeljacke mit einem seltenen Vereinsabzeichen.
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 2</h3>
+        <p>
+          Im Wagen des Detektivs lag eine Notiz: „Der Schatten wohnt näher am See, als alle denken.“
+        </p>
+      </article>
+
+      <article class="case-card">
+        <h3>Hinweis 3</h3>
+        <p>
+          Ein Zeuge hörte in der Nacht ein Boot starten, obwohl der See offiziell gesperrt war.
+        </p>
+      </article>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Verdächtige</h2>
+
+      <div class="suspect-list">
+
+        <button class="suspect" data-suspect="elliot">
+          Elliot Crane<br>
+          <small>Besitzer des Bootshauses</small>
+        </button>
+
+        <button class="suspect" data-suspect="maria">
+          Maria Lowell<br>
+          <small>Nachbarin am See</small>
+        </button>
+
+        <button class="suspect" data-suspect="thomas">
+          Thomas Reed<br>
+          <small>Polizist im Ruhestand</small>
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="case-box">
+
+      <h2>Deine Entscheidung</h2>
+
+      <p>
+        Wer war der Schatten von Lakewood?
+      </p>
+
+      <button id="solveCaseBtn" class="solve-btn" disabled>
+        Fall abschließen
+      </button>
+
+      <p id="caseResult" class="case-result"></p>
+
+    </section>
+
+  </main>
+
+  <script src="../../js/save.js"></script>
+  <script src="case05.js"></script>
+
+</body>
+</html>
